@@ -415,6 +415,56 @@ body:has(#intro:not([hidden])) #labels{display:none}
 }
 @media (max-width:400px){#toolbar .btn{font-size:11px;letter-spacing:-.2px}.dctl .btn{font-size:15px;padding:6px 8px}}
 @media (prefers-reduced-motion:reduce){#toolbar .btn:active,.passBtn:active,.backBtn:active{transform:none}.eq i{animation:none}.flyStar{transition:none}}
+
+/* ===== v3 fase 2: trilho, vizinhos, flor de escolha, cartão visual, rótulos ===== */
+#trail{display:flex;gap:6px;max-width:min(880px,calc(100vw - 16px));overflow-x:auto;overflow-y:hidden;padding:4px 6px;background:rgba(14,24,52,.7);border:1px solid rgba(255,255,255,.14);border-radius:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+#trail::-webkit-scrollbar{display:none}
+#trail .tr{--tc:#5ec8ff;position:relative;flex:0 0 auto;width:var(--toque-crianca);height:var(--toque-crianca);padding:0;border-radius:50%;border:0;background:none;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}
+#trail .tr .ti{width:48px;height:48px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(255,255,255,.1);transition:transform .2s;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+#trail .tr.on .ti{transform:scale(1.2);box-shadow:0 0 0 3px var(--tc),0 0 16px var(--tc)}
+#trail .tr .tv{position:absolute;right:4px;top:2px;font-size:14px;font-style:normal;display:none}
+#trail .tr.v .tv{display:block}
+#trail .tr.tgt .ti{animation:trPulse 2s ease-in-out infinite}
+@keyframes trPulse{0%,100%{box-shadow:0 0 0 2px #ffc857}50%{box-shadow:0 0 0 4px #ffc857,0 0 14px #ffc857}}
+.navArr{position:fixed;z-index:27;width:72px;height:72px;border-radius:50%;border:3px solid rgba(255,255,255,.4);background:rgba(14,24,52,.82);padding:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+.navArr .ti{width:56px;height:56px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.1)}
+.navArr .ch{position:absolute;top:50%;margin-top:-16px;width:32px;height:32px;border-radius:50%;background:#ffc857;color:#1b1025;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.navArr.p .ch{left:-12px}.navArr.n .ch{right:-12px}
+.navArr:active{transform:scale(.94)}
+.flower{position:fixed;inset:0;z-index:90;background:rgba(3,6,13,.45)}
+.flower .fl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flower .fl line{stroke:#fff;stroke-opacity:.7;stroke-width:2;stroke-dasharray:5 6}
+.flower .fl circle{fill:none;stroke:#ffc857;stroke-width:3}
+.petal{position:absolute;width:84px;min-height:92px;margin:-46px 0 0 -42px;border-radius:26px;border:3px solid #ffc857;background:rgba(14,24,52,.95);color:#fff;font-weight:800;font-size:12px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;animation:petalIn .25s ease-out both}
+.petal .pi{width:52px;height:52px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:34px}
+@keyframes petalIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.petal{animation:none}#trail .tr .ti{transition:none}#trail .tr.tgt .ti{animation:none}}
+.lbl{--lc:#a9bbe0;font-size:16px;padding:6px 12px}
+.lbl.sm,.lbl.poi{font-size:14px}
+.lbl::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lc);margin-right:7px;vertical-align:baseline}
+.lbl.poi::before{display:none}
+.lbl::after{content:"";position:absolute;inset:-10px -6px}
+.lbl .gb{display:inline-flex;align-items:center;gap:3px;margin-left:7px;padding:1px 7px;border-radius:999px;background:#ffc857;color:#1b1025;font-size:13px}
+.lbl .gb i{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.panel{--oc:#5ec8ff;border-top:6px solid var(--oc)}
+button.fact{display:block;width:100%;text-align:left;border:0;color:inherit;font:inherit;min-height:var(--toque-crianca);cursor:pointer}
+.fact .fv{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
+.fact .fe{font-size:22px}
+.fact .ed{display:inline-block;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9bd0ff,#2f6fd6);flex:0 0 auto}
+.fact .fc{font-weight:900;font-size:16px}
+.fact small{display:block;font-size:13px;opacity:.8;font-weight:700}
+.row.big .btn{min-height:var(--toque-crianca);font-size:17px}
+.nearChip{min-height:var(--toque-crianca);min-width:var(--toque-crianca);display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 6px;border-radius:var(--raio-c);border:2px solid var(--line);background:rgba(255,255,255,.08);color:inherit;font-weight:800;font-size:15px}
+.nearChip img,.nearChip .ne{width:48px;height:48px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:28px;flex:0 0 48px}
+.gripW{display:none}
+@media (max-width:760px){
+ .panel{top:auto;max-height:38vh}
+ .gripW{display:flex;height:28px;margin:-8px 0 0;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+ .gripW i{display:block;width:56px;height:6px;border-radius:3px;background:rgba(255,255,255,.4)}
+ .panel.story .gripW i{background:rgba(120,80,20,.45)}
+ .petal{width:76px;margin-left:-38px}
+}
+@media (max-height:700px){#trail{display:none!important}}
 </style>
 </head>
 <body>
@@ -445,6 +495,7 @@ body:has(#intro:not([hidden])) #labels{display:none}
 <aside id="panel" class="panel" hidden><div id="panelBody"></div></aside>
 
 <div id="bottom" hidden>
+  <div id="trail" role="navigation" aria-label="Trilho dos planetas" hidden></div>
   <div class="dock">
     <div class="narr"><div class="narrLabel" id="narrLabel">Narração</div><div id="narrText" class="narrText"></div></div>
     <div class="dctl">
@@ -461,6 +512,9 @@ body:has(#intro:not([hidden])) #labels{display:none}
   </nav>
 </div>
 
+<button id="navPrev" class="navArr p" data-act="navStep" data-arg="-1" aria-label="Objeto anterior" hidden></button>
+<button id="navNext" class="navArr n" data-act="navStep" data-arg="1" aria-label="Próximo objeto" hidden></button>
+<div id="flower" class="flower" data-act="flowerClose" hidden></div>
 <div id="avatar" class="avatar" aria-hidden="true"></div>
 <div id="bubble" class="bubble"></div>
 
@@ -531,7 +585,7 @@ const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width
 const SAVE_KEY = 'sistemaSolar.v2', SAVE_KEY_V1 = 'planetario-sistema-solar-v1';
 const SAVE_DEFAULT = () => ({
   v: 2, name: 'Maya', avatar: 'maya', idade: 5, rate: 1.1,
-  voiceOn: true, sayBtns: true, captions: false, narrLevel: 'completo', preview: true, dino: true, breakMin: 20,
+  voiceOn: true, sayBtns: true, trail: true, captions: false, narrLevel: 'completo', preview: true, dino: true, breakMin: 20,
   orbits: true, labels: true, speed: 'normal', mode: 'edu',
   stars: 0, done: {}, visited: {}, seals: {}, words: {}, wrong: {}, drawings: [], curiSeen: {}, onboarded: false
 });
@@ -1324,7 +1378,10 @@ function layout() {
   const pan = $('panel');
   let right = 0;
   if (!pan.hidden && innerWidth > 760) right = Math.max(0, innerWidth - pan.getBoundingClientRect().left + 8);
-  const w = Math.max(240, Math.round(innerWidth - right)), h = Math.max(200, Math.round(botTop - top - 6));
+  let h0 = botTop - top - 6;
+  /* Celular e tablet em pé: o cartão é uma folha embaixo; a cena ocupa só a parte de cima, para o objeto nunca ficar atrás dele */
+  if (!pan.hidden && innerWidth <= 760) h0 = Math.min(h0, pan.getBoundingClientRect().top - top - 6);
+  const w = Math.max(240, Math.round(innerWidth - right)), h = Math.max(120, Math.round(h0));
   document.documentElement.style.setProperty('--bot', Math.round(innerHeight - botTop + 8) + 'px');
   const key = w + 'x' + h + 'x' + PR;
   if (key === lastBox) return;
@@ -1357,7 +1414,7 @@ function overviewR() {
   }
   return 300;
 }
-function focusObj(obj, D) { focus = { obj }; ctrl.auto = false; ctrl.desired = Math.max(2, D); }
+function focusObj(obj, D) { focus = { obj }; ctrl.auto = false; ctrl.desired = Math.max(2, D); try { clearSight(obj, D); } catch (e) {} }
 function clearFocus() { focus = null; ctrl.auto = true; ctrl.desired = overviewR(); }
 
 /* ---------------------------------------------------------------------
@@ -1564,9 +1621,11 @@ function mainText(b) {
 
 function showPanel(html, opt = {}) {
   const pb = $('panelBody');
-  pb.innerHTML = `<button class="x" data-act="closePanel" aria-label="Fechar">✕</button>` + html;
+  pb.innerHTML = `<button class="x" data-act="closePanel" aria-label="Fechar">✕</button><div class="gripW" id="sheetGrip" aria-hidden="true"><i></i></div>` + html;
   const pn = $('panel');
   pn.classList.toggle('story', !!opt.story);
+  pn.style.setProperty('--oc', opt.color || '#5ec8ff');
+  pn.style.maxHeight = '';
   pn.hidden = false;
   document.body.classList.add('panel-open');
 }
@@ -1581,11 +1640,22 @@ function closePanel() {
 }
 function slowNow() { return state.infoOpen || tour.on; }
 
-function factsHtml(b) {
+/* Fichas visuais: tamanho comparado com a Terra, dia e ano com ícone; tocar numa ficha faz a voz ler */
+function factsHtml(b, key) {
+  const km = DIAM_KM[key], ER = DIAM_KM.terra;
+  let vis = '', cap = '';
+  if (km) {
+    const r = km / ER;
+    if (key === 'terra') { vis = '<i class="ed" style="width:20px;height:20px"></i>'; cap = 'Nossa casa'; }
+    else if (r >= 1.5 && r <= 12.5) { const n = Math.round(r); vis = '<i class="ed" style="width:14px;height:14px"></i>'.repeat(n); cap = n + ' Terras lado a lado'; }
+    else if (r > 12.5) { vis = '<i class="ed" style="width:14px;height:14px"></i><span class="fc">× ' + Math.round(r) + '</span>'; cap = Math.round(r) + ' Terras lado a lado'; }
+    else { const d = Math.max(6, Math.round(20 * r)); vis = `<i class="ed" style="width:${d}px;height:${d}px"></i>`; cap = r >= 0.9 ? 'Quase igual à Terra' : (r >= 0.45 ? 'Cerca da metade da Terra' : 'Bem menor que a Terra'); }
+  }
+  const f = (arg, label, visual, text) => `<button class="fact" data-act="factSay" data-arg="${arg}" aria-label="${label}: ${esc(text)}"><b>${label}</b><div class="fv">${visual}</div><small>${esc(text)}</small></button>`;
   return `<div class="facts">
-    <div class="fact"><b>Tamanho</b><span>${esc(b.size)}</span></div>
-    <div class="fact"><b>Duração do dia</b><span>${esc(b.dia)}</span></div>
-    <div class="fact"><b>Duração do ano</b><span>${esc(b.ano)}</span></div></div>`;
+    ${f('tam', 'Tamanho', vis ? vis + `<span class="fc">${cap}</span>` : '<span class="fe">📏</span>', b.size)}
+    ${f('dia', 'Duração do dia', '<span class="fe">☀️🌙</span>', b.dia)}
+    ${f('ano', 'Duração do ano', '<span class="fe">🎂</span>', b.ano)}</div>`;
 }
 function poiHtml(b) {
   if (!b.pois || !b.pois.length) return '';
@@ -1811,6 +1881,7 @@ function renderPapai() {
     <div class="row">${t(save.narrLevel === 'curtinho', 'narrLevel', 'curtinho', '⚡ Curtinho')}${t(save.narrLevel !== 'curtinho', 'narrLevel', 'completo', '📖 Completo')}</div>
     <div class="cat">Exibição</div>
     <div class="row">${t(state.orbits, 'toggleOrbits', undefined, '🪐 Órbitas: ' + (state.orbits ? 'visíveis' : 'ocultas'))}${t(state.labels, 'toggleLabels', undefined, '🏷️ Nomes: ' + (state.labels ? 'visíveis' : 'ocultos'))}</div>
+    <div class="row" style="margin-top:8px">${t(save.trail !== false, 'trailToggle', undefined, '🧭 Trilho dos planetas: ' + (save.trail !== false ? 'visível' : 'oculto'))}</div>
     <div class="cat">Aprender brincando</div>
     <div class="row">${t(save.preview, 'togglePreview', undefined, '🤔 Pergunta antes de contar: ' + (save.preview ? 'ligada' : 'desligada'))}</div>
     ${FEAT.dino ? `<div class="row" style="margin-top:8px">${t(save.dino, 'toggleDino', undefined, '🦕 Cartão da pedra dos dinossauros: ' + (save.dino ? 'ligado' : 'desligado'))}</div>` : ''}
@@ -2010,7 +2081,7 @@ function goOverview() {
 }
 
 /* Seleção de objetos */
-function selectBody(key) {
+function selectBody(key, pre) {
   if (tour.on) { astroSay('Durante a viagem, use os botões no topo.'); return; }
   const b = BODY[key]; if (!b) return;
   clearTimeout(state.prevTimer); state.prev = null;
@@ -2020,10 +2091,10 @@ function selectBody(key) {
   focusObj(b.focusObj, b.D);
   const ok = emit({ type: 'select', key });
   firstTouch();
-  if (PREVIEW[key] && save.preview && !save.visited[key]) startPreview(key, ok);
+  if (PREVIEW[key] && save.preview && !save.visited[key]) startPreview(key, ok, pre);
   else {
     markVisited(key);
-    showInfo(key, { text: (ok ? ok + ' ' : '') + mainText(b), label: 'Conhecendo ' + b.name });
+    showInfo(key, { text: (pre ? pre + ' ' : '') + (ok ? ok + ' ' : '') + mainText(b), label: 'Conhecendo ' + b.name });
   }
   if (!ok) astroSay(pick(['Uau! Olha só!', 'Vamos descobrir juntos!', 'Que lugar incrível!', 'Você encontrou um tesouro!']));
   else burst(12);
@@ -2067,7 +2138,7 @@ const PREVIEW = {
   netuno: { q: 'Lá no último planeta é quente ou gelado?', o: [{ emo: '🔥', label: 'Quente' }, { emo: '🧊', label: 'Gelado' }] },
   plutao: { q: 'Plutão é um planeta normal ou um planeta anão?', o: [{ emo: '🪐', label: 'Normal' }, { emo: '🫘', label: 'Anão' }] }
 };
-function startPreview(key, okText) {
+function startPreview(key, okText, pre) {
   const b = BODY[key], P = PREVIEW[key];
   state.infoOpen = true; state.infoKey = key; state.panel = 'info';
   state.prev = { key, okText };
@@ -2078,7 +2149,7 @@ function startPreview(key, okText) {
     <div class="grid2">${opts}</div>
     <div class="row" style="margin-top:12px"><button class="btn sm" data-act="prevSkip">Pular ➜</button></div>`, { story: !!b.story });
   lastNarr = { text: P.q, label: 'Vamos pensar' };
-  Narr.speak(P.q, { label: 'Vamos pensar', onDone: () => { clearTimeout(state.prevTimer); state.prevTimer = setTimeout(revealPreview, 8000); } });
+  Narr.speak((pre ? pre + ' ' : '') + P.q, { label: 'Vamos pensar', onDone: () => { clearTimeout(state.prevTimer); state.prevTimer = setTimeout(revealPreview, 8000); } });
 }
 function prevAnswer(i) {
   if (!state.prev) return;
@@ -2257,18 +2328,31 @@ function updateAstro() {
   avatarEl.classList.toggle('talk', !!(Narr.active && Narr.enabled && !Narr.paused));
 }
 
+function setLabelGroup(b, grp) {
+  const el = b.label, sig = grp.join(',');
+  if (el._g === sig && (!sig || el.querySelector('.gb'))) return;
+  el._g = sig;
+  const old = el.querySelector('.gb'); if (old) old.remove();
+  if (!sig) { el.dataset.act = 'sel'; el.dataset.arg = b.key; return; }
+  const gb = document.createElement('span'); gb.className = 'gb';
+  gb.innerHTML = '+' + grp.length + grp.slice(0, 3).map(k => `<i style="background:${SIZE_COL[k] || ASTCOL[k] || '#a9bbe0'}"></i>`).join('');
+  el.appendChild(gb);
+  el.dataset.act = 'labelGroup'; el.dataset.arg = [b.key].concat(grp).join(',');
+}
 /* Etiquetas de objetos e de pontos */
 const _sc = new THREE.Vector3();
 function toScreen(v3) {
   _sc.copy(v3).project(camera);
   return { x: (_sc.x + 1) / 2 * VW, y: (1 - _sc.y) / 2 * VH, ok: _sc.z < 1 && _sc.z > -1 };
 }
+const ASTCOL = { lua: '#e8e2d4', apofis: '#d9cdbd', bennu: '#8a8680', dimorfo: '#9d968a', ceres: '#c9c6c1', vesta: '#d8cfc2', psique: '#e1e7f0', b612: '#ffd46b', cinturao: '#cfc4b0' };
 function buildLabels() {
   const host = $('labels');
   for (const b of BODY_LIST) {
     if (b.noLabel) continue;
     const el = document.createElement('button');
     el.className = 'lbl' + (b.small && b.key !== 'b612' ? ' sm' : ''); el.dataset.act = 'sel'; el.dataset.arg = b.key;
+    el.style.setProperty('--lc', SIZE_COL[b.key] || ASTCOL[b.key] || '#a9bbe0');
     el.textContent = b.name;
     host.appendChild(el); b.label = el;
   }
@@ -2276,9 +2360,9 @@ function buildLabels() {
 function updateLabels() {
   const placed = [];
   const pri = b => (selKey === b.key || tgtKey === b.key) ? 0 : (b.key === 'lua' ? 2 : 1);
-  const smallOk = b => { if (!b.small || b.key === 'b612') return true; if (selKey === b.key || tgtKey === b.key || state.showSmall) return true; b.focusObj.getWorldPosition(_w); return camera.position.distanceTo(_w) < 75; };
-  for (const x of BODY_LIST) if (x.label && !smallOk(x)) x.label.style.display = 'none';
-  const ord = BODY_LIST.filter(x => x.label && smallOk(x)).sort((a, b) => pri(a) - pri(b));
+  /* Mesmo critério para rótulo, brilho pulsante e toque (lodOk): o que não aparece não recebe toque */
+  for (const x of BODY_LIST) { const ok = lodOk(x); if (x.label && !ok) x.label.style.display = 'none'; if (x.glow && x.small) x.glow.visible = ok; }
+  const ord = BODY_LIST.filter(x => x.label && lodOk(x)).sort((a, b) => pri(a) - pri(b));
   for (const b of ord) {
     if (!b.label) continue;
     if (!state.labels) { b.label.style.display = 'none'; continue; }
@@ -2286,13 +2370,18 @@ function updateLabels() {
     _w.y += (b.rad * 1.5 + 0.6) * ((b.tilt && b.key !== 'sol') ? PS : 1);
     const p = toScreen(_w);
     if (!p.ok || p.x < 30 || p.x > VW - 30 || p.y < 40 || p.y > VH - 20) { b.label.style.display = 'none'; continue; }
-    const lw = b.name.length * 9.5 + 34, rc = { x0: p.x - lw / 2 - 4, x1: p.x + lw / 2 + 4, y0: p.y - 40, y1: p.y + 2 };
-    if (pri(b) !== 0 && placed.some(q => rc.x0 < q.x1 && rc.x1 > q.x0 && rc.y0 < q.y1 && rc.y1 > q.y0)) { b.label.style.display = 'none'; continue; }
-    placed.push(rc);
+    const lw = b.name.length * 9.5 + 40, rc = { x0: p.x - lw / 2 - 4, x1: p.x + lw / 2 + 4, y0: p.y - 40, y1: p.y + 2 };
+    /* Colisão: em vez de esconder, o rótulo some e vira um "+N" no rótulo que ficou (toque abre a flor de escolha) */
+    if (pri(b) !== 0) {
+      const q = placed.find(q => rc.x0 < q.rc.x1 && rc.x1 > q.rc.x0 && rc.y0 < q.rc.y1 && rc.y1 > q.rc.y0);
+      if (q) { q.grp.push(b.key); b.label.style.display = 'none'; continue; }
+    }
+    placed.push({ rc, b, grp: [] });
     b.label.style.display = '';
     b.label.style.transform = `translate(${p.x}px,${p.y}px) translate(-50%,-120%)`;
     b.label.classList.toggle('tgt', tgtKey === b.key);
   }
+  for (const q of placed) setLabelGroup(q.b, q.grp);
   if (state.poiKey) {
     const b = BODY[state.poiKey];
     b.focusObj.getWorldPosition(_p);
@@ -2334,6 +2423,7 @@ canvasEl.addEventListener('pointermove', e => {
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
   p.x = e.clientX; p.y = e.clientY;
   if (pointers.size === 1) {
+    ctrl.thetaGoal = null;
     ctrl.theta -= dx * 0.006;
     ctrl.phi = clamp(ctrl.phi - dy * 0.006, 0.06, Math.PI - 0.06);
     if (dragInfo) dragInfo.moved += Math.abs(dx) + Math.abs(dy);
@@ -2360,46 +2450,13 @@ canvasEl.addEventListener('wheel', e => {
 }, { passive: false });
 
 function isVisibleChain(o) { while (o) { if (!o.visible) return false; o = o.parent; } return true; }
-function handleTap(e) {
-  const r = canvasEl.getBoundingClientRect();
-  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-  raycaster.setFromCamera(ndc, camera);
-  raycaster.params.Points = { threshold: 0.6 };
-  if (shootScreenHit(e)) { onShootTap(); return; }
-  const hits = raycaster.intersectObjects(CLICK, false).filter(h => isVisibleChain(h.object));
-  if (hits.length) {
-    const ud = hits[0].object.userData;
-    if (ud.poi) activatePoi(ud.body, ud.id);
-    else if (ud.b612el) b612Tap(ud.b612el, ud.idx);
-    else if (ud.key) {
-      if (dayMissionTap(hits[0], ud.key)) return;
-      if (ud.key === 'b612' && b612ElFallback(e)) return;
-      /* O cinturão é só um monte de pontinhos: se há um objeto bem perto do dedo (48 px), ele tem prioridade */
-      const nb = ud.key === 'cinturao' ? nearestBody(e.clientX - r.left, e.clientY - r.top) : null;
-      selectBody(nb || ud.key);
-    }
-    return;
-  }
-  if (b612ElFallback(e)) return;
-  /* Área de toque generosa: se o dedo caiu perto de um objeto pequeno, conta como toque nele (raio mínimo de 48 px) */
-  const px = e.clientX - r.left, py = e.clientY - r.top;
-  let best = null, bd = 1e9;
-  for (const b of BODY_LIST) {
-    if (!b.focusObj || b.key === 'cinturao') continue;
-    b.focusObj.getWorldPosition(_w);
-    const s = toScreen(_w); if (!s.ok) continue;
-    const d = Math.hypot(s.x - px, s.y - py);
-    if (d < 48 && d < bd) { bd = d; best = b.key; }
-  }
-  if (best) selectBody(best);
-}
 
 /* ---------------------------------------------------------------------
    9. CICLO DE ANIMAÇÃO
    --------------------------------------------------------------------- */
 let tsCur = 1, last = performance.now(), simT = 0;
 function targetTS() {
-  if (state.paused) return 0;
+  if (state.paused || state.flower) return 0;
   if (slowNow()) return 0.25;
   return speedMult();
 }
@@ -2498,7 +2555,8 @@ function stepCamera() {
   for (const b of BODY_LIST) if (b.tilt && b.key !== 'sol' && b.group.scale) b.group.scale.setScalar(PS);
   const fovT = focus ? NEARFOV : OVFOV;
   if (Math.abs(camera.fov - fovT) > 0.02) { camera.fov = lerp(camera.fov, fovT, 0.06); camera.updateProjectionMatrix(); }
-  if (!focus && !pointers.size && !state.paused && !tour.on) ctrl.theta += dtG * 0.035;
+  if (!focus && !pointers.size && !state.paused && !tour.on && !state.flower) ctrl.theta += dtG * 0.035;
+  if (ctrl.thetaGoal != null) { const dg = wrapAng(ctrl.thetaGoal - ctrl.theta); ctrl.theta += dg * (RM ? 0.3 : 0.08); if (Math.abs(dg) < 0.01) ctrl.thetaGoal = null; }
   const tgt = focus && focus.obj ? focus.obj.getWorldPosition(_w) : _zero;
   /* Movimento reduzido: o voo da câmera é bem mais curto (cerca de 0,6 s em vez de 1,5 s) */
   ctrl.target.lerp(tgt, RM ? 0.3 : (focus ? 0.12 : 0.06));
@@ -2538,6 +2596,8 @@ function frame(now) {
     l.material.color.setHex(hl ? 0xffc857 : l.userData.col);
   });
   updateLabels();
+  updateTouchUI();
+  softenNear();
   updateHand();
   updateHand2();
   updateBack();
@@ -2547,7 +2607,7 @@ function frame(now) {
 /* Botão Voltar: sempre no mesmo lugar, volta um nível por vez */
 function updateBack() {
   const bb = $('backBtn');
-  const show = $('intro').hidden && !tour.on && (!$('panel').hidden || !!state.exp || !!focus || !$('sizeHud').hidden || !$('gameHud').hidden || !$('drawHud').hidden);
+  const show = $('intro').hidden && !tour.on && (!!state.flower || !$('panel').hidden || !!state.exp || !!focus || !$('sizeHud').hidden || !$('gameHud').hidden || !$('drawHud').hidden);
   if (bb.hidden === show) bb.hidden = !show;
   updateHere();
   const act = $('panel').hidden ? '' : doorOfPanel(state.panel);
@@ -2580,6 +2640,7 @@ function updateHere() {
   h.setAttribute('aria-label', 'Você está em: ' + n);
 }
 function goBack() {
+  if (state.flower) { closeFlower(); return; }
   if (!$('gameHud').hidden) { closeOrder(); return; }
   if (!$('drawHud').hidden) { closeDraw(); return; }
   if (!$('convStrip').hidden) { $('convStrip').hidden = true; return; }
@@ -2601,6 +2662,12 @@ const ACT = {
   sel(d) { selectBody(d.arg); },
   poi(d) { activatePoi(d.arg, d.id); },
   back() { goBack(); },
+  flowerClose(d, el) { if (el && el.id === 'flower') closeFlower(); },
+  flowerPick(d) { flowerPick(+d.i); },
+  labelGroup(d, el) { labelGroupOpen(d.arg, el); },
+  navStep(d) { navStep(+d.arg); },
+  factSay(d) { factSay(d.arg); },
+  trailToggle() { save.trail = save.trail === false; persist(); renderPapai(); },
   hereSay() { const i = hereInfo(); Narr.speak(i[1] + '!', { label: 'Onde estou' }); },
   narrMain() { if (Narr.active) { if (Narr.paused) Narr.resume(); else Narr.pause(); } else if (lastNarr.text) Narr.speak(lastNarr.text, { label: lastNarr.label, estilo: lastNarr.estilo }); },
   sayBtnsToggle() { save.sayBtns = save.sayBtns === false; persist(); renderPapai(); },
@@ -2626,7 +2693,7 @@ const ACT = {
   resetAsk() { state.confirmReset = true; renderPapai(); },
   resetNo() { state.confirmReset = false; renderPapai(); },
   resetYes() {
-    const keep = ['name', 'avatar', 'idade', 'rate', 'voiceOn', 'sayBtns', 'captions', 'narrLevel', 'preview', 'dino', 'breakMin', 'orbits', 'labels', 'speed', 'mode'];
+    const keep = ['name', 'avatar', 'idade', 'rate', 'voiceOn', 'sayBtns', 'trail', 'captions', 'narrLevel', 'preview', 'dino', 'breakMin', 'orbits', 'labels', 'speed', 'mode'];
     const nu = SAVE_DEFAULT(); for (const k of keep) nu[k] = save[k]; nu.onboarded = true;
     save = nu; persist(); state.confirmReset = false; state.quiz = null; cancelMission();
     updateStars(); refreshVisitedLabels(); astroSay('Tudo zerado! Vamos começar de novo?'); renderPapai();
@@ -3292,16 +3359,21 @@ function showInfo(key, opt = {}) {
   const seal = story ? '📖 Uma história que virou real' : '🔬 É de verdade';
   const enl = b.enlarged ? ' <span class="seal enl">🔍 aumentado</span>' : '';
   const hasCur = b.curios && b.curios.length;
+  const col = SIZE_COL[key] || ASTCOL[key] || '#5ec8ff';
   showPanel(`
     <div class="ph">${img}<div><span class="seal">${seal}</span>${enl}<h2>${esc(b.name)}</h2><p style="margin:0;color:${story ? '#6b4a14' : '#a9bbe0'}">${story ? 'Toque nos objetos do planetinha para ouvir as lições.' : 'Toque nos botões para ouvir e descobrir.'}</p></div></div>
-    ${b.nofacts ? '' : factsHtml(b)}
+    ${b.nofacts ? '' : factsHtml(b, key)}
     ${wordHtml(key)}
     <div class="curi" id="curi"></div>
-    <div class="row">
-      ${hasCur ? `<button class="btn sm on" data-act="curio">${story ? '📖 Outra lição' : '💡 Outra curiosidade'}</button>` : ''}
-      <button class="btn sm" data-act="conv" aria-label="Para conversar">💬 Para conversar</button>
+    <div class="row big">
+      ${hasCur ? `<button class="btn on" data-act="curio">${story ? '📖 Outra lição' : '💡 Outra curiosidade'}</button>` : ''}
+      <button class="btn" data-act="again" aria-label="Ouvir de novo">🔊 Ouvir de novo</button>
+      ${save.visited[key] ? '<button class="btn" data-act="openPanel" data-arg="pass" aria-label="Ver no passaporte">🎒 Passaporte</button>' : ''}
     </div>
-    ${poiHtml(b)}`, { story });
+    ${nearHtml(key)}
+    <div class="cat">Para o papai</div>
+    <div class="row"><button class="btn sm" data-act="conv" aria-label="Para conversar">💬 Para conversar</button></div>
+    ${poiHtml(b)}`, { story, color: col });
   const text = opt.text || mainText(b);
   const label = opt.label || ('Conhecendo ' + b.name);
   lastNarr = { text, label };
@@ -3726,17 +3798,6 @@ function updateHand2() {
   h.hidden = false; h.style.left = (p.x - 20) + 'px'; h.style.top = (46 + p.y + 14) + 'px';
 }
 
-function nearestBody(px, py) {
-  let best = null, bd = 48;
-  for (const b of BODY_LIST) {
-    if (!b.focusObj || b.key === 'cinturao') continue;
-    b.focusObj.getWorldPosition(_w);
-    const sc = toScreen(_w); if (!sc.ok) continue;
-    const d = Math.hypot(sc.x - px, sc.y - py);
-    if (d < bd) { bd = d; best = b.key; }
-  }
-  return best;
-}
 /* ---------- B612: toques nos elementos ---------- */
 function b612Lesson(n, pre = '', then = null) {
   const L = LIC.find(x => x.n === n); if (!L) return;
@@ -3805,20 +3866,6 @@ canvasEl.addEventListener('pointermove', e => {
   B612.drag = null;
   if (d.moved < 6) b612Tap('cadeira', 0);
 }));
-function b612ElFallback(e) {
-  if (!b612Close() || tour.on) return false;
-  const r = canvasEl.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
-  let best = null, bd = 48;
-  for (const el of B612.els) {
-    if (el.id === 'cadeira' || (el.id === 'baobas' && B612.sprouts[el.idx].gone)) continue;
-    el.obj.getWorldPosition(_w); _w.y += 0.12;
-    const s = toScreen(_w); if (!s.ok) continue;
-    const d = Math.hypot(s.x - px, s.y - py);
-    if (d < bd) { bd = d; best = el; }
-  }
-  if (best) { b612Tap(best.id, best.idx); return true; }
-  return false;
-}
 
 /* ---------- Miniaturas 3D dos asteroides (renderizadas uma vez) ---------- */
 function render3dThumbs() {
@@ -3915,6 +3962,356 @@ Object.assign(ACT, {
 });
 
 
+
+/* =====================================================================
+   // TOQUE v3: toda decisão de "o que foi tocado" fica aqui
+   Princípios: (1) o que não aparece não recebe toque (mesmo critério do rótulo);
+   (2) o toque é decidido na tela, pelo objeto mais perto do dedo, e não pela profundidade;
+   (3) se há dúvida, a criança escolhe: a flor de escolha mostra os vizinhos (objetivo pedagógico: descobrir quem mora perto).
+   ===================================================================== */
+const TRAIL = ['sol', 'mercurio', 'venus', 'terra', 'lua', 'marte', 'cinturao', 'jupiter', 'saturno', 'urano', 'netuno', 'plutao', 'b612'];
+const _tv = new THREE.Vector3();
+function isSmallKind(b) { return b.key === 'lua' || (b.small && b.key !== 'b612'); }
+/* Níveis de detalhe: longe (visão geral) só planetas, Sol, B612 e cinturão; objetos pequenos entram quando a câmera chega perto */
+function lodOk(b) {
+  if (!isSmallKind(b)) return true;
+  if (selKey === b.key || tgtKey === b.key || state.showSmall) return true;
+  b.focusObj.getWorldPosition(_tv);
+  return camera.position.distanceTo(_tv) < 75;
+}
+function pxRad(b, dist) {
+  const sc = b.focusObj.getWorldScale(_tv).x;
+  return (((b.rad || 0.5) * sc) / (dist * Math.tan(camera.fov * DEG / 2))) * (VH / 2);
+}
+const _fp = new THREE.Vector3();
+function tapCandidates(px, py) {
+  const out = [];
+  const fp = (focus && focus.obj) ? focus.obj.getWorldPosition(_fp) : null;
+  for (const b of BODY_LIST) {
+    if (!b.focusObj || b.key === 'cinturao' || !lodOk(b) || !isVisibleChain(b.focusObj)) continue;
+    b.focusObj.getWorldPosition(_w);
+    if (fp && b.key !== selKey && _w.distanceTo(fp) > 70) continue;
+    const s = toScreen(_w); if (!s.ok) continue;
+    const dist = camera.position.distanceTo(_w), pr = pxRad(b, dist);
+    const R = Math.max(pr + 8, isSmallKind(b) ? 32 : 40);
+    const d = Math.hypot(s.x - px, s.y - py);
+    if (d > R) continue;
+    const inside = d <= pr;
+    out.push({ b, key: b.key, x: s.x, y: s.y, d, pr, R, dist, inside, score: (d / R) * (inside ? 0.5 : 1) });
+  }
+  /* Oclusão: um objeto pequeno totalmente atrás de um maior e mais perto da câmera só vale se não houver mais ninguém */
+  const vis = out.filter(a => !out.some(o => o !== a && o.dist < a.dist && o.pr > a.pr && Math.hypot(o.x - a.x, o.y - a.y) + a.pr <= o.pr));
+  const list = vis.length ? vis : out;
+  const prio = c => (c.key === selKey ? 0 : c.key === tgtKey ? 1 : isSmallKind(c.b) ? 3 : 2);
+  list.sort((a, b) => (Math.abs(a.score - b.score) < 0.01) ? prio(a) - prio(b) : a.score - b.score);
+  return list;
+}
+function ambiguous(c) {
+  if (c.length < 2) return false;
+  if (c[1].score - c[0].score < 0.35) return true;
+  /* dedo fora de qualquer disco e dois objetos a menos de 56 px um do outro: pergunta */
+  return !c.some(x => x.inside) && Math.hypot(c[0].x - c[1].x, c[0].y - c[1].y) < 56;
+}
+const B612_NAMES = { rosa: ['🌹', 'Rosa', 'a rosa'], vulcoes: ['🌋', 'Vulcão', 'um vulcãozinho'], baobas: ['🌱', 'Broto', 'um brotinho'], cachecol: ['🧣', 'Cachecol', 'o cachecol'], cadeira: ['🪑', 'Cadeira', 'a cadeirinha'], chapeu: ['🎩', 'Chapéu', 'o chapéu'], luneta: ['🔭', 'Luneta', 'a lunetinha'], caixinha: ['📦', 'Caixinha', 'a caixinha'] };
+/* Elementos do B612 em close: raio mínimo de 36 px; se dois elementos diferentes disputam o dedo, abre a flor */
+function b612Resolve(px, py) {
+  if (!b612Close() || tour.on) return false;
+  const c = [];
+  for (const el of B612.els) {
+    if (el.id === 'cadeira' || (el.id === 'baobas' && B612.sprouts[el.idx].gone)) continue;
+    el.obj.getWorldPosition(_w); _w.y += 0.12;
+    const s = toScreen(_w); if (!s.ok) continue;
+    const d = Math.hypot(s.x - px, s.y - py);
+    if (d <= 36) c.push({ el, d, x: s.x, y: s.y, score: d / 36 });
+  }
+  if (!c.length) return false;
+  c.sort((a, b) => a.score - b.score);
+  const ids = []; for (const x of c) if (!ids.includes(x.el.id)) ids.push(x.el.id);
+  if (ids.length < 2 || c[1].score - c[0].score >= 0.35 && c[1].el.id !== c[0].el.id) { b612Tap(c[0].el.id, c[0].el.idx); return true; }
+  const items = [], seen = {};
+  for (const x of c) { if (seen[x.el.id]) continue; seen[x.el.id] = 1; const n = B612_NAMES[x.el.id] || ['⭐', x.el.id, x.el.id]; items.push({ kind: 'el', el: x.el, name: n[1], emo: n[0], say: n[2] }); }
+  const r = canvasEl.getBoundingClientRect();
+  openFlower(items.slice(0, 5), r.left + px, r.top + py);
+  return true;
+}
+function doSelect(key, hits) {
+  const hh = (hits || []).find(h => h.object.userData.key === key);
+  if (hh && dayMissionTap(hh, key)) return;
+  selectBody(key);
+}
+function handleTap(e) {
+  const r = canvasEl.getBoundingClientRect();
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  ndc.set((px / r.width) * 2 - 1, -(py / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  raycaster.params.Points = { threshold: 0.6 };
+  if (state.flower) { closeFlower(); return; }
+  if (shootScreenHit(e)) { onShootTap(); return; }
+  const hits = raycaster.intersectObjects(CLICK, false).filter(h => isVisibleChain(h.object));
+  const h0 = hits[0];
+  if (h0 && h0.object.userData.poi) { const ud = h0.object.userData; activatePoi(ud.body, ud.id); return; }
+  if (b612Resolve(px, py)) return;
+  const c = tapCandidates(px, py);
+  if (c.length) {
+    if (!ambiguous(c)) { doSelect(c[0].key, hits); return; }
+    if (tour.on) return;
+    const items = c.slice(0, 5).map(x => ({ kind: 'body', key: x.key, name: BODY[x.key].name, emo: EMO[x.key] || '⭐', say: ART[x.key] || BODY[x.key].name }));
+    openFlower(items, e.clientX, e.clientY);
+    return;
+  }
+  /* Sem candidato: anéis de Saturno e cinturão só valem quando não há mais ninguém por perto */
+  for (const h of hits) {
+    const k = h.object.userData.key; if (!k || !BODY[k] || !lodOk(BODY[k])) continue;
+    doSelect(k, hits); return;
+  }
+}
+
+/* ---- Flor de escolha ---- */
+function itemScreen(it) {
+  const r = canvasEl.getBoundingClientRect();
+  if (it.kind === 'el') { it.el.obj.getWorldPosition(_w); _w.y += 0.12; }
+  else { const b = BODY[it.key]; if (!b || !b.focusObj) return null; b.focusObj.getWorldPosition(_w); }
+  const s = toScreen(_w); if (!s.ok) return null;
+  return { x: r.left + s.x, y: r.top + s.y };
+}
+function openFlower(items, fx, fy) {
+  if (tour.on || !items.length) return;
+  closeFlower(true);
+  const n = items.length, W = innerWidth, H = innerHeight, rad = n === 2 ? 110 : 130;
+  const base = Math.atan2(H / 2 - fy, W / 2 - fx), spread = (n === 2 ? 70 : 52) * DEG;
+  const host = $('flower');
+  let html = '<svg class="fl" aria-hidden="true">' + items.map((it, i) => `<line id="fll${i}" x1="0" y1="0" x2="0" y2="0"/><circle id="flc${i}" r="22" cx="-99" cy="-99"/>`).join('') + '</svg>';
+  items.forEach((it, i) => {
+    const a = base + (i - (n - 1) / 2) * spread;
+    it.px = clamp(fx + Math.cos(a) * rad, 50, W - 50); it.py = clamp(fy + Math.sin(a) * rad, 90, H - 60);
+    const th = it.kind === 'body' && THUMB[it.key];
+    html += `<button class="petal" data-act="flowerPick" data-i="${i}" style="left:${it.px}px;top:${it.py}px;animation-delay:${i * 40}ms" aria-label="${esc(it.name)}">${th ? `<img class="pi" src="${THUMB[it.key]}" alt="">` : `<span class="pi">${it.emo}</span>`}<span>${esc(it.name)}</span></button>`;
+  });
+  host.innerHTML = html; host.hidden = false;
+  state.flower = { items };
+  const nm = items.map(x => x.say);
+  const q = n <= 3 ? 'Aqui tem mais de um! Você quer ' + (n === 2 ? nm[0] + ' ou ' + nm[1] : nm[0] + ', ' + nm[1] + ' ou ' + nm[2]) + '?' : 'Aqui tem mais de um! Qual destes você quer?';
+  Narr.speak(q, { label: 'Escolha' });
+  updateTouchUI();
+}
+function closeFlower(quiet) {
+  if (!state.flower) return;
+  state.flower = null; const h = $('flower'); h.hidden = true; h.innerHTML = '';
+  if (!quiet) Narr.stop();
+}
+function flowerPick(i) {
+  const F = state.flower; if (!F) return;
+  const it = F.items[i]; closeFlower(true);
+  if (!it) return;
+  if (it.kind === 'el') b612Tap(it.el.id, it.el.idx); else selectBody(it.key);
+}
+function labelGroupOpen(arg, el) {
+  const keys = arg.split(',').filter(k => BODY[k]);
+  const items = keys.slice(0, 5).map(k => ({ kind: 'body', key: k, name: BODY[k].name, emo: EMO[k] || '⭐', say: ART[k] || BODY[k].name }));
+  const r = el.getBoundingClientRect();
+  openFlower(items, r.left + r.width / 2, r.top + r.height / 2);
+}
+
+/* ---- Trilho dos planetas, vizinhos ◀ ▶ e linhas da flor (atualizados a cada quadro, só quando muda) ---- */
+let _trSig = '', _navSig = '';
+function buildTrail() {
+  const tr = $('trail');
+  tr.innerHTML = TRAIL.map(k => {
+    const b = BODY[k]; if (!b) return '';
+    const col = SIZE_COL[k] || ASTCOL[k] || '#5ec8ff';
+    const th = THUMB[k] ? `<img class="ti" src="${THUMB[k]}" alt="">` : `<span class="ti">${EMO[k] || '⭐'}</span>`;
+    return `<button class="tr" data-k="${k}" data-act="sel" data-arg="${k}" style="--tc:${col}" aria-label="${esc(b.name)}">${th}<i class="tv">⭐</i></button>`;
+  }).join('');
+}
+function menuOpen() { return (!$('panel').hidden && state.panel !== 'info') || !$('sizeHud').hidden || !$('gameHud').hidden || !$('drawHud').hidden; }
+function updateTouchUI() {
+  const tr = $('trail'), on = $('intro').hidden && !tour.on && save.trail !== false && !menuOpen() && !state.flower && !(innerWidth <= 760 && !$('panel').hidden);
+  if (tr.hidden === on) tr.hidden = !on;
+  if (on) {
+    const vis = Object.keys(save.visited).length, sig = [selKey, tgtKey, vis].join('|');
+    if (sig !== _trSig) {
+      _trSig = sig;
+      tr.querySelectorAll('.tr').forEach(b => { const k = b.dataset.k; b.classList.toggle('on', k === selKey && !!focus); b.classList.toggle('v', !!save.visited[k]); b.classList.toggle('tgt', k === tgtKey); });
+      const a = tr.querySelector('.tr.on');
+      if (a) tr.scrollTo({ left: a.offsetLeft - tr.clientWidth / 2 + a.offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' });
+    }
+  }
+  /* setas ◀ ▶ para o vizinho */
+  const idx = TRAIL.indexOf(selKey), showNav = $('intro').hidden && !tour.on && !!focus && idx >= 0 && !menuOpen() && !state.flower;
+  const P = $('navPrev'), N = $('navNext');
+  const pk = showNav && idx > 0 ? TRAIL[idx - 1] : null, nk = showNav && idx < TRAIL.length - 1 ? TRAIL[idx + 1] : null;
+  const top = Math.round(46 + Math.min(VH / 2, 260) - 36), nl = Math.round(VW - 84);
+  const sig = [pk, nk, top, nl].join('|');
+  if (sig !== _navSig) {
+    _navSig = sig;
+    const fill = (el, k, ch) => { el.hidden = !k; if (!k) return; const th = THUMB[k] ? `<img class="ti" src="${THUMB[k]}" alt="">` : `<span class="ti">${EMO[k] || '⭐'}</span>`; el.innerHTML = th + `<span class="ch" aria-hidden="true">${ch}</span>`; el.setAttribute('aria-label', (ch === '◀' ? 'Anterior: ' : 'Próximo: ') + BODY[k].name); el.style.top = top + 'px'; };
+    fill(P, pk, '◀'); fill(N, nk, '▶'); P.style.left = '8px'; N.style.left = nl + 'px';
+  }
+  if (state.flower) {
+    state.flower.items.forEach((it, i) => {
+      const s = itemScreen(it), ln = $('fll' + i), ci = $('flc' + i); if (!ln || !ci) return;
+      if (!s) { ln.setAttribute('x2', it.px); ln.setAttribute('y2', it.py); ci.setAttribute('cx', -99); return; }
+      ln.setAttribute('x1', it.px); ln.setAttribute('y1', it.py); ln.setAttribute('x2', s.x); ln.setAttribute('y2', s.y);
+      ci.setAttribute('cx', s.x); ci.setAttribute('cy', s.y);
+    });
+  }
+  if (DBG) debugTouch();
+}
+/* Passo ◀ ▶: vai direto ao vizinho, sem passar pela visão geral. Ordem do trilho: reforça a sequência dos planetas */
+function navStep(dir) {
+  const i = TRAIL.indexOf(selKey), k = TRAIL[i + dir]; if (!k || tour.on) return;
+  selectBody(k, 'Indo para ' + (ART[k] || BODY[k].name) + '!');
+}
+function factSay(arg) {
+  const b = BODY[state.infoKey]; if (!b) return;
+  const m = { tam: ['Tamanho', b.size], dia: ['Duração do dia', b.dia], ano: ['Duração do ano', b.ano] }[arg]; if (!m) return;
+  Narr.speak(m[0] + '. ' + m[1] + '.', { label: m[0] });
+}
+
+/* ---- Quem mora perto ---- */
+function rOrb(b) {
+  if (b.key === 'sol') return -1;
+  if (b.key === 'lua') return BODY.terra.dist;
+  if (b.key === 'cinturao') return 45;
+  if (b.dist > 0) return b.dist;
+  if (b.o && b.o.a) return b.o.a;
+  if (b.group && b.group.position) return b.group.position.length();
+  return -1;
+}
+function nearKeys(key) {
+  const b = BODY[key]; if (!b || key === 'sol') return [];
+  const out = [], add = k => { if (k !== key && BODY[k] && !out.includes(k)) out.push(k); };
+  if (key === 'terra') add('lua');
+  if (key === 'lua') add('terra');
+  if (b.belt || key === 'cinturao') { for (const k of ['ceres', 'vesta', 'psique']) add(k); if (key !== 'cinturao') add('cinturao'); }
+  const r0 = rOrb(b);
+  if (r0 >= 0) {
+    const cand = BODY_LIST.filter(x => x.key !== key && x.key !== 'sol' && x.key !== 'lua' && x.key !== 'cinturao' && !x.belt && rOrb(x) >= 0 && Math.abs(rOrb(x) - r0) <= 5)
+      .sort((a, c) => Math.abs(rOrb(a) - r0) - Math.abs(rOrb(c) - r0));
+    for (const x of cand) add(x.key);
+  }
+  return out.slice(0, 5);
+}
+function nearHtml(key) {
+  const ks = nearKeys(key); if (!ks.length) return '';
+  return `<div class="cat">Quem mora perto</div><div class="row near">${ks.map(k => `<button class="nearChip" data-act="sel" data-arg="${k}" aria-label="${esc(BODY[k].name)}">${THUMB[k] ? `<img src="${THUMB[k]}" alt="">` : `<span class="ne">${EMO[k] || '⭐'}</span>`}<span>${esc(BODY[k].name)}</span></button>`).join('')}</div>`;
+}
+
+/* ---- Câmera sem obstáculo: gira em volta do alvo até nada ficar na frente ---- */
+function clearSight(obj, D) {
+  if (!obj) return;
+  const T = obj.getWorldPosition(new THREE.Vector3()), R = Math.max(2, D), obst = [];
+  for (const b of BODY_LIST) {
+    if (!b.focusObj || b.focusObj === obj || b.key === 'cinturao') continue;
+    const c = b.focusObj.getWorldPosition(new THREE.Vector3());
+    const tilted = (b.tilt || b.key === 'lua') && b.key !== 'sol';
+    const r = (b.rad || 0.5) * (b.focusObj.getWorldScale(new THREE.Vector3()).x / (tilted ? PS : 1)) * (b.key === 'saturno' ? 1.8 : 1);
+    if (c.distanceTo(T) < r * 1.1 + 0.05) continue;
+    obst.push({ c, r: r + 0.3 });
+  }
+  const blocked = th => {
+    const P = new THREE.Vector3(R * Math.sin(ctrl.phi) * Math.cos(th), R * Math.cos(ctrl.phi), R * Math.sin(ctrl.phi) * Math.sin(th));
+    const L2 = P.lengthSq(); if (L2 < 1e-6) return false;
+    return obst.some(o => { const w = o.c.clone().sub(T), t = clamp(w.dot(P) / L2, 0, 1); return w.sub(P.clone().multiplyScalar(t)).length() < o.r; });
+  };
+  const th0 = ctrl.theta;
+  if (!blocked(th0)) return;
+  for (let k = 1; k <= 12; k++) for (const sg of [1, -1]) {
+    const th = th0 + sg * k * 15 * DEG;
+    if (!blocked(th)) { ctrl.thetaGoal = th; return; }
+  }
+}
+
+/* ---- Separação inicial dos asteroides perto da Terra (só posição inicial; órbitas intactas) ---- */
+(function separateStart() {
+  const keys = ['apofis', 'bennu', 'dimorfo'].filter(k => BODY[k]);
+  const ang = v => Math.atan2(v.z, v.x), tp = BODY.terra.group.position, angs = [ang(tp)], v = new THREE.Vector3();
+  for (const k of keys) {
+    const b = BODY[k]; let best = b.M, bestMin = -1;
+    for (let t = 0; t < 80; t++) {
+      const M = Math.random() * TAU, E = solveE(M, b.o.e);
+      v.set(b.o.a * (Math.cos(E) - b.o.e), 0, b.o.a * Math.sqrt(1 - b.o.e * b.o.e) * Math.sin(E));
+      b.pivot.updateMatrixWorld(true); b.pivot.localToWorld(v);
+      const a = ang(v), mn = Math.min(...angs.map(x => Math.abs(wrapAng(a - x))));
+      if (mn > bestMin) { bestMin = mn; best = M; }
+      if (mn >= 60 * DEG) break;
+    }
+    b.M = best;
+    const E = solveE(b.M, b.o.e);
+    v.set(b.o.a * (Math.cos(E) - b.o.e), 0, b.o.a * Math.sqrt(1 - b.o.e * b.o.e) * Math.sin(E)); b.pivot.localToWorld(v);
+    angs.push(ang(v));
+  }
+})();
+/* Na visão geral, um asteroide pequeno colado num planeta fica mais apagado (0,5) para o planeta continuar legível */
+function softenNear() {
+  const bigs = [];
+  if (!focus) for (const b of BODY_LIST) if (!isSmallKind(b) && b.key !== 'cinturao' && b.focusObj) { b.focusObj.getWorldPosition(_tv); const s = toScreen(_tv); if (s.ok) bigs.push(s); }
+  for (const b of SMALL) {
+    const m = b.mesh && b.mesh.material; if (!m) continue;
+    let near = false;
+    if (bigs.length && !lodOk(b)) { b.focusObj.getWorldPosition(_tv); const s = toScreen(_tv); near = s.ok && bigs.some(g => Math.hypot(g.x - s.x, g.y - s.y) < 24); }
+    const t = near ? 0.5 : 1;
+    if (m.opacity !== t) { m.transparent = true; m.opacity = Math.abs(m.opacity - t) < 0.02 ? t : lerp(m.opacity, t, 0.2); if (t === 1 && m.opacity === 1) m.transparent = false; }
+  }
+}
+
+/* ---- Ferramentas de teste: ?toque=1 mostra as áreas de toque; alinharParaTeste('terra','apofis','lua') junta objetos na tela ---- */
+const DBG = /[?&]toque=1/.test(location.search);
+let _dbgEls = null;
+function debugTouch() {
+  if (!_dbgEls) {
+    const h = document.createElement('div'); h.style.cssText = 'position:fixed;inset:0;z-index:95;pointer-events:none';
+    document.body.appendChild(h); _dbgEls = BODY_LIST.filter(b => b.focusObj && b.key !== 'cinturao').map(b => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;border:2px solid;border-radius:50%;font:700 10px sans-serif;color:#fff;text-shadow:0 0 3px #000;white-space:nowrap'; d.textContent = b.name; h.appendChild(d); return { b, d }; });
+  }
+  const r = canvasEl.getBoundingClientRect();
+  for (const { b, d } of _dbgEls) {
+    b.focusObj.getWorldPosition(_tv); const s = toScreen(_tv);
+    if (!s.ok) { d.style.display = 'none'; continue; }
+    const pr = pxRad(b, camera.position.distanceTo(_tv)), R = Math.max(pr + 8, isSmallKind(b) ? 32 : 40), ok = lodOk(b);
+    d.style.display = ''; d.style.width = d.style.height = (R * 2) + 'px'; d.style.left = (r.left + s.x - R) + 'px'; d.style.top = (r.top + s.y - R) + 'px';
+    d.style.borderColor = ok ? '#4cff7a' : '#888'; d.style.opacity = ok ? 1 : 0.5;
+  }
+}
+window.alinharParaTeste = function () {
+  const keys = [].slice.call(arguments).filter(k => BODY[k]); if (keys.length < 2) return;
+  state.paused = true; state.showSmall = true; goOverview();
+  const a = BODY[keys[0]]; a.focusObj.getWorldPosition(_tv);
+  const ap = _tv.clone();
+  for (const k of keys.slice(1)) {
+    const b = BODY[k];
+    if (b.o && b.pivot) {
+      let best = b.M, bd = 1e9;
+      for (let i = 0; i < 720; i++) { const M = i / 720 * TAU, E = solveE(M, b.o.e), v = new THREE.Vector3(b.o.a * (Math.cos(E) - b.o.e), 0, b.o.a * Math.sqrt(1 - b.o.e * b.o.e) * Math.sin(E)); b.pivot.updateMatrixWorld(true); b.pivot.localToWorld(v); const d = v.distanceTo(ap); if (d < bd) { bd = d; best = M; } }
+      b.M = best; const E = solveE(b.M, b.o.e); b.group.position.set(b.o.a * (Math.cos(E) - b.o.e), 0, b.o.a * Math.sqrt(1 - b.o.e * b.o.e) * Math.sin(E));
+    }
+  }
+  ctrl.desired = 30; ctrl.auto = false; ctrl.target.copy(ap); focus = { obj: a.focusObj }; selKey = null;
+  return 'alinhado';
+};
+
+
+/* Folha do cartão no celular: arrastar a alça para cima expande (85%), para baixo fecha */
+(function sheetGrip() {
+  let st = null;
+  document.addEventListener('pointerdown', e => {
+    const g = e.target.closest && e.target.closest('#sheetGrip'); if (!g || innerWidth > 760) return;
+    const pn = $('panel'); st = { y: e.clientY, h: pn.getBoundingClientRect().height, id: e.pointerId };
+    try { g.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  document.addEventListener('pointermove', e => {
+    if (!st || e.pointerId !== st.id) return;
+    const h = clamp(st.h + (st.y - e.clientY), 80, innerHeight * 0.85);
+    $('panel').style.maxHeight = h + 'px';
+  });
+  const end = e => {
+    if (!st || e.pointerId !== st.id) return;
+    const pn = $('panel'), h = pn.getBoundingClientRect().height, v = innerHeight; st = null;
+    if (h < v * 0.25) { goBack(); return; }
+    pn.style.maxHeight = (h > v * 0.62 ? v * 0.85 : v * 0.38) + 'px';
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
+
 /* ---------------------------------------------------------------------
    11. INICIALIZAÇÃO
    --------------------------------------------------------------------- */
@@ -3922,6 +4319,7 @@ buildThumbs();
 buildAstThumbs();
 try { render3dThumbs(); } catch (e) {}
 buildLabels();
+buildTrail();
 refreshAvatars();
 fillIcons();
 $('introName').value = kid();
