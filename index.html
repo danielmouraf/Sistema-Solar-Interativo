@@ -465,6 +465,39 @@ button.fact{display:block;width:100%;text-align:left;border:0;color:inherit;font
  .petal{width:76px;margin-left:-38px}
 }
 @media (max-height:700px){#trail{display:none!important}}
+
+/* ===== v3 fase 3 ===== */
+.tourbar{top:auto!important;bottom:calc(var(--bot,118px) + 4px);padding:6px 10px;z-index:31;width:min(430px,calc(100vw - 16px));box-sizing:border-box}
+body.touring .panel{bottom:calc(var(--bot,118px) + 156px)}
+.tourbar{gap:6px;padding:8px 10px}
+.tourbar .tourBtns{display:flex;gap:10px;flex-basis:100%;justify-content:center}
+.tourbar .tb{min-width:var(--toque-crianca);min-height:var(--toque-crianca);padding:4px 14px;border-radius:var(--raio-c);border:2px solid var(--line);background:rgba(255,255,255,.1);color:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;font-weight:800}
+.tourbar .tb .mi{width:26px;height:26px;display:inline-flex}
+.tourbar .tb.out{border-color:#ff8a8a}
+.tourEmo{justify-content:flex-start!important;position:relative;font-size:26px;gap:8px;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:4px 6px}
+.tourEmo::-webkit-scrollbar{display:none}
+.tourEmo .te{flex:0 0 auto}
+.grid2 .btn[data-act="ritual"]{grid-column:1/-1;background:linear-gradient(135deg,#1b2a6b,#2d1b69)}
+.tourEmo .te{position:relative}
+.tourEmo .te .st{position:absolute;right:-4px;top:-6px;font-size:13px;font-style:normal}
+.banner{gap:12px;flex-wrap:nowrap;text-align:left;top:122px!important;width:min(560px,calc(100vw - 16px));box-sizing:border-box}
+.banner .mThumb{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(255,255,255,.1);box-shadow:0 0 0 3px #ffc857}
+.banner .mTxt{display:flex;flex-direction:column;min-width:0}
+.banner .mTxt span{font-weight:700;font-size:14px;opacity:.9}
+.banner .mX{width:var(--toque-crianca);height:var(--toque-crianca);flex:0 0 var(--toque-crianca);border-radius:50%;border:0;background:rgba(255,255,255,.14);font-size:24px;color:inherit}
+.btn.card{min-height:112px;font-size:16px;line-height:1.15}
+.grid2 .btn.card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.panel .ph.band{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+.panel .ph.band .bi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:color-mix(in srgb,var(--oc) 30%,transparent)}
+.pgrp{margin:14px 0 4px;font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+#toolbar [data-act="overview"].lost{animation:lostGlow 1.6s ease-in-out infinite}
+@keyframes lostGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,200,87,0)}50%{box-shadow:0 0 0 6px rgba(255,200,87,.8),0 0 22px #ffc857}}
+html,body{touch-action:manipulation}
+:focus-visible{outline:3px solid #ffc857;outline-offset:3px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){#toolbar [data-act="overview"].lost{animation:none;box-shadow:0 0 0 4px #ffc857}.tourEmo .te.on{transform:none;outline:2px solid #ffc857;border-radius:8px}}
+@media (max-width:760px){
+ body.touring .panel{max-height:26vh}
+}
 </style>
 </head>
 <body>
@@ -483,13 +516,14 @@ button.fact{display:block;width:100%;text-align:left;border:0;color:inherit;font
 
 <div id="banner" class="banner" hidden></div>
 <div id="expBar" class="expbar" hidden></div>
-<div id="tourBar" class="tourbar" hidden>
+<div id="tourBar" class="tourbar" hidden role="group" aria-label="Viagem guiada">
   <div id="tourEmo" class="tourEmo" aria-hidden="true"></div>
   <span id="tourTxt">Viagem guiada</span>
-  <button class="btn sm" id="tourPauseBtn" data-act="tourPause"><span class="mi" data-ic="pause"></span> Pausar</button>
-  <button class="btn sm" data-act="tourSkip"><span class="mi" data-ic="skip"></span> Pular</button>
-  <button class="btn sm" data-act="overview"><span class="mi" data-ic="overview"></span> Visão geral</button>
-  <button class="btn sm" data-act="tourEnd"><span class="mi" data-ic="stop"></span> Encerrar</button>
+  <div class="tourBtns">
+    <button class="tb" id="tourPauseBtn" data-act="tourPause" aria-label="Pausar"><span class="mi" data-ic="pause"></span><b>Pausar</b></button>
+    <button class="tb" data-act="tourSkip" aria-label="Próximo"><span class="mi" data-ic="skip"></span><b>Próximo</b></button>
+    <button class="tb out" data-act="tourEnd" aria-label="Sair da viagem"><span class="mi" data-ic="stop"></span><b>Sair</b></button>
+  </div>
 </div>
 
 <aside id="panel" class="panel" hidden><div id="panelBody"></div></aside>
@@ -1624,7 +1658,7 @@ function showPanel(html, opt = {}) {
   pb.innerHTML = `<button class="x" data-act="closePanel" aria-label="Fechar">✕</button><div class="gripW" id="sheetGrip" aria-hidden="true"><i></i></div>` + html;
   const pn = $('panel');
   pn.classList.toggle('story', !!opt.story);
-  pn.style.setProperty('--oc', opt.color || '#5ec8ff');
+  const dr = DOORS[state.panel]; pn.style.setProperty('--oc', opt.color || (dr && dr[2]) || '#5ec8ff');
   pn.style.maxHeight = '';
   pn.hidden = false;
   document.body.classList.add('panel-open');
@@ -1646,9 +1680,9 @@ function factsHtml(b, key) {
   let vis = '', cap = '';
   if (km) {
     const r = km / ER;
-    if (key === 'terra') { vis = '<i class="ed" style="width:20px;height:20px"></i>'; cap = 'Nossa casa'; }
+    if (key === 'terra') { vis = '<i class="ed" style="width:20px;height:20px"></i>'; cap = 'A Terra é a medida'; }
     else if (r >= 1.5 && r <= 12.5) { const n = Math.round(r); vis = '<i class="ed" style="width:14px;height:14px"></i>'.repeat(n); cap = n + ' Terras lado a lado'; }
-    else if (r > 12.5) { vis = '<i class="ed" style="width:14px;height:14px"></i><span class="fc">× ' + Math.round(r) + '</span>'; cap = Math.round(r) + ' Terras lado a lado'; }
+    else if (r > 12.5) { vis = '<i class="ed" style="width:14px;height:14px"></i><i class="ed" style="width:14px;height:14px"></i><i class="ed" style="width:14px;height:14px"></i><span class="fc">…</span>'; cap = Math.round(r) + ' Terras lado a lado'; }
     else { const d = Math.max(6, Math.round(20 * r)); vis = `<i class="ed" style="width:${d}px;height:${d}px"></i>`; cap = r >= 0.9 ? 'Quase igual à Terra' : (r >= 0.45 ? 'Cerca da metade da Terra' : 'Bem menor que a Terra'); }
   }
   const f = (arg, label, visual, text) => `<button class="fact" data-act="factSay" data-arg="${arg}" aria-label="${label}: ${esc(text)}"><b>${label}</b><div class="fv">${visual}</div><small>${esc(text)}</small></button>`;
@@ -1729,7 +1763,8 @@ function startMission(i) {
   if (m.start) m.start();
   tgtKey = m.target;
   $('banner').hidden = false;
-  $('banner').innerHTML = `<b>🚀 Missão ${i + 1}: ${esc(m.title)}</b><span>${esc(m.goal)}</span><button class="btn sm" data-act="mCancel">Cancelar</button>`;
+  const th = m.target && THUMB[m.target] ? `<img class="mThumb" src="${THUMB[m.target]}" alt="">` : `<span class="mThumb e">${(m.target && EMO[m.target]) || '🎯'}</span>`;
+  $('banner').innerHTML = `${th}<div class="mTxt"><b>🚀 Missão ${i + 1}: ${esc(m.title)}</b><span>${esc(m.goal)}</span></div><button class="mX" data-act="mCancel" aria-label="Cancelar missão">✖️</button>`;
   closePanel();
   Narr.speak(m.intro, { label: 'Missão ' + (i + 1) });
   astroSay('Vamos lá! Você consegue!');
@@ -1841,12 +1876,12 @@ function renderMov() {
   state.infoOpen = false; state.panel = 'mov';
   showPanel(`<h2>🧭 Movimentos</h2>
     <p>Escolha um movimento para ver e ouvir a explicação.</p>
-    <div class="grid2" style="margin-top:8px">${EXP_LIST.map(([k, l]) => `<button class="btn" style="min-height:76px;font-size:16px" data-act="exp" data-arg="${k}">${l}</button>`).join('')}
-      <button class="btn" style="min-height:76px;font-size:16px" data-act="sizeOpen">📏 Tamanho de verdade</button></div>`);
+    <div class="grid2" style="margin-top:8px">${EXP_LIST.map(([k, l]) => `<button class="btn card" data-act="exp" data-arg="${k}">${l}</button>`).join('')}
+      <button class="btn card" data-act="sizeOpen">📏 Tamanho de verdade</button></div>`);
 }
 /* MODO PAPAI: abre só com toque longo de 2 segundos na engrenagem */
-const APP_VERSION = '2.3.0';
-const APP_BUILD = '25/11/2026 às 08:44 (Brasília)';
+const APP_VERSION = '2.4.0';
+const APP_BUILD = '28/11/2026 às 21:19 (Brasília)';
 function renderPapai() {
   state.infoOpen = false; state.panel = 'papai';
   const t = (c, a, arg, label) => `<button class="btn sm ${c ? 'on' : ''}" data-act="${a}"${arg !== undefined ? ` data-arg="${arg}"` : ''}>${label}</button>`;
@@ -1857,12 +1892,28 @@ function renderPapai() {
   showPanel(`<h2>⚙️ Modo Papai</h2>
     <p style="font-size:15px">Ajustes para quem acompanha a criança.</p>
     <div class="pset">
+    <div class="pgrp">🧒 Criança</div>
     <div class="cat">Meu astronauta</div>
     ${avatarPicker()}
     <div class="cat">Quem está aprendendo</div>
     <div class="row"><input id="optName" class="txt" style="width:180px" maxlength="16" value="${esc(kid())}"><button class="btn sm on" data-act="nameSave">Salvar nome</button></div>
     <div class="cat">Idade padrão</div>
     <div class="row" style="align-items:center">${t(0, 'idadeDec', undefined, '−')}<b style="font-size:26px;min-width:56px;text-align:center">${save.idade}</b>${t(0, 'idadeInc', undefined, '+')}</div>
+    <div class="pgrp">🔊 Voz</div>
+    <div class="row">${t(Narr.enabled, 'narrToggle', undefined, Narr.enabled ? 'Voz ligada' : 'Voz desligada')}${t(Narr.rate <= 0.95, 'rateSet', 0.85, '🐢 Mais devagar')}${t(Narr.rate > 0.95, 'rateSet', 1.1, '▶️ Normal')}</div>
+    ${rateHtml()}
+    <div class="cat">Texto da legenda</div>
+    <div class="row">${t(save.captions !== false, 'capToggle', undefined, save.captions !== false ? '💬 Texto visível' : '🔈 Só áudio (texto oculto)')}</div>
+    <div class="cat">Narração</div>
+    <div class="row">${t(save.narrLevel === 'curtinho', 'narrLevel', 'curtinho', '⚡ Curtinho')}${t(save.narrLevel !== 'curtinho', 'narrLevel', 'completo', '📖 Completo')}</div>
+    <div class="row" style="margin-top:8px">${t(save.sayBtns !== false, 'sayBtnsToggle', undefined, '🔈 Falar o nome dos botões: ' + (save.sayBtns !== false ? 'ligado' : 'desligado'))}</div>
+    <p style="font-size:14px">${esc(voiceInfo())}</p>
+    <div class="pgrp">🖥️ Tela</div>
+    <div class="row">${t(save.trail !== false, 'trailToggle', undefined, '🧭 Trilho dos planetas: ' + (save.trail !== false ? 'visível' : 'oculto'))}${t(state.orbits, 'toggleOrbits', undefined, '🪐 Órbitas: ' + (state.orbits ? 'visíveis' : 'ocultas'))}${t(state.labels, 'toggleLabels', undefined, '🏷️ Nomes: ' + (state.labels ? 'visíveis' : 'ocultos'))}</div>
+    <div class="cat">Aprender brincando</div>
+    <div class="row">${t(save.preview, 'togglePreview', undefined, '🤔 Pergunta antes de contar: ' + (save.preview ? 'ligada' : 'desligada'))}</div>
+    ${FEAT.dino ? `<div class="row" style="margin-top:8px">${t(save.dino, 'toggleDino', undefined, '🦕 Cartão da pedra dos dinossauros: ' + (save.dino ? 'ligado' : 'desligado'))}</div>` : ''}
+    <div class="pgrp">⏱️ Tempo</div>
     <div class="cat">Velocidade do tempo</div>
     <div class="row">
       ${t(state.speed === 'lento' && !state.paused, 'speed', 'lento', '🐢 Devagar')}${t(state.speed === 'normal' && !state.paused, 'speed', 'normal', '▶️ Normal')}${t(state.speed === 'rapido' && !state.paused, 'speed', 'rapido', '🐇 Rápido')}${t(state.paused, 'pause', undefined, state.paused ? '⏸ Pausado (continuar)' : '⏸ Pausar')}
@@ -1870,25 +1921,10 @@ function renderPapai() {
     <div class="cat">Modo de movimento</div>
     <div class="row">${t(state.mode === 'edu', 'mode', 'edu', '🎓 Educativo')}${t(state.mode === 'prop', 'mode', 'prop', '📐 Proporcional')}</div>
     <p style="font-size:14px">${modeTxt}</p>
-    <div class="cat">Voz</div>
-    <div class="row">${t(Narr.enabled, 'narrToggle', undefined, Narr.enabled ? 'Voz ligada' : 'Voz desligada')}${t(Narr.rate <= 0.95, 'rateSet', 0.85, '🐢 Mais devagar')}${t(Narr.rate > 0.95, 'rateSet', 1.1, '▶️ Normal')}</div>
-    ${rateHtml()}
-    <div class="row" style="margin-top:8px">${t(save.sayBtns !== false, 'sayBtnsToggle', undefined, '🔈 Falar o nome dos botões: ' + (save.sayBtns !== false ? 'ligado' : 'desligado'))}</div>
-    <p style="font-size:14px">${esc(voiceInfo())}</p>
-    <div class="cat">Texto da legenda</div>
-    <div class="row">${t(save.captions !== false, 'capToggle', undefined, save.captions !== false ? '💬 Texto visível' : '🔈 Só áudio (texto oculto)')}</div>
-    <div class="cat">Narração</div>
-    <div class="row">${t(save.narrLevel === 'curtinho', 'narrLevel', 'curtinho', '⚡ Curtinho')}${t(save.narrLevel !== 'curtinho', 'narrLevel', 'completo', '📖 Completo')}</div>
-    <div class="cat">Exibição</div>
-    <div class="row">${t(state.orbits, 'toggleOrbits', undefined, '🪐 Órbitas: ' + (state.orbits ? 'visíveis' : 'ocultas'))}${t(state.labels, 'toggleLabels', undefined, '🏷️ Nomes: ' + (state.labels ? 'visíveis' : 'ocultos'))}</div>
-    <div class="row" style="margin-top:8px">${t(save.trail !== false, 'trailToggle', undefined, '🧭 Trilho dos planetas: ' + (save.trail !== false ? 'visível' : 'oculto'))}</div>
-    <div class="cat">Aprender brincando</div>
-    <div class="row">${t(save.preview, 'togglePreview', undefined, '🤔 Pergunta antes de contar: ' + (save.preview ? 'ligada' : 'desligada'))}</div>
-    ${FEAT.dino ? `<div class="row" style="margin-top:8px">${t(save.dino, 'toggleDino', undefined, '🦕 Cartão da pedra dos dinossauros: ' + (save.dino ? 'ligado' : 'desligado'))}</div>` : ''}
+    <div class="pgrp">🌙 Sessão</div>
     ${FEAT.reminder ? `<div class="cat">Lembrete de pausa</div><div class="row">${t(!save.breakMin, 'breakSet', 0, 'Desligado')}${t(save.breakMin === 15, 'breakSet', 15, '15 min')}${t(save.breakMin === 20, 'breakSet', 20, '20 min')}${t(save.breakMin === 30, 'breakSet', 30, '30 min')}</div>` : ''}
-    <div class="cat">Encerrar a sessão</div>
     <div class="row"><button class="btn sm on" data-act="ritual">🌙 Boa noite, astronauta</button></div>
-    <div class="cat">Progresso</div>
+    <div class="pgrp">📈 Progresso</div>
     ${reset}
     <div class="cat">Sobre</div>
     <p style="font-size:14px">Tamanhos e distâncias foram ajustados na cena principal para facilitar a visualização. Não confunda escala visual com escala física real.</p>
@@ -1947,7 +1983,7 @@ function renderExp() {
   state.infoOpen = false; state.panel = 'exp';
   showPanel(`<h2>🛸 Experiências</h2>
     <p>Escolha um fenômeno para ver e ouvir a explicação.</p>
-    <div class="grid2" style="margin-top:8px">${EXP_LIST.map(([k, l]) => `<button class="btn" style="min-height:76px;font-size:16px" data-act="exp" data-arg="${k}">${l}</button>`).join('')}</div>`);
+    <div class="grid2" style="margin-top:8px">${EXP_LIST.map(([k, l]) => `<button class="btn card" data-act="exp" data-arg="${k}">${l}</button>`).join('')}</div>`);
 }
 function expBarShow(title, line, extra = '') {
   const bar = $('expBar');
@@ -2033,7 +2069,8 @@ function stageEarth(n) {
 }
 
 /* Viagem guiada */
-function tourBarShow(on) { $('tourBar').hidden = !on; }
+function tourBarShow(on) { $('tourBar').hidden = !on; document.body.classList.toggle('touring', !!on); }
+function setPauseBtn(paused) { const b = $('tourPauseBtn'); b.innerHTML = ic(paused ? 'play' : 'pause') + '<b>' + (paused ? 'Continuar' : 'Pausar') + '</b>'; b.setAttribute('aria-label', paused ? 'Continuar' : 'Pausar'); }
 function startTour() {
   if (tour.on) return;
   closePanel();
@@ -2041,7 +2078,7 @@ function startTour() {
   cancelMission();
   tour.on = true; tour.i = 0; tour.paused = false;
   tourBarShow(true);
-  $('tourPauseBtn').innerHTML = ic('pause') + ' Pausar';
+  setPauseBtn(false);
   tourGo();
 }
 function tourPause() {
@@ -2050,16 +2087,16 @@ function tourPause() {
     tour.paused = true;
     clearTimeout(tour.timer);
     Narr.pause();
-    $('tourPauseBtn').innerHTML = ic('play') + ' Continuar';
+    setPauseBtn(true);
   } else {
     tour.paused = false;
-    $('tourPauseBtn').innerHTML = ic('pause') + ' Pausar';
+    setPauseBtn(false);
     if (tour.phase === 'speak') Narr.resume();
     else if (tour.phase === 'wait') { tour.i++; tourGo(); }
     else tourGo();
   }
 }
-function tourSkip() { if (!tour.on) return; clearTimeout(tour.timer); Narr.stop(); tour.paused = false; $('tourPauseBtn').innerHTML = ic('pause') + ' Pausar'; tour.i++; tourGo(); }
+function tourSkip() { if (!tour.on) return; clearTimeout(tour.timer); Narr.stop(); tour.paused = false; setPauseBtn(false); tour.i++; tourGo(); }
 function tourEnd(finished) {
   tour.on = false; clearTimeout(tour.timer); tour.paused = false;
   tourBarShow(false);
@@ -3898,7 +3935,7 @@ function render3dThumbs() {
 /* ---------- Painel Brincar v2 e viagem guiada v2 ---------- */
 function renderPlay() {
   state.infoOpen = false; state.panel = 'play';
-  const b = (a, arg, l) => `<button class="btn" style="min-height:84px;font-size:17px" data-act="${a}"${arg ? ` data-arg="${arg}"` : ''}>${l}</button>`;
+  const b = (a, arg, l) => `<button class="btn card" data-act="${a}"${arg ? ` data-arg="${arg}"` : ''}>${l}</button>`;
   showPanel(`<h2>🎮 Brincar</h2><p>Escolha uma brincadeira.</p>
     <div class="grid2" style="margin-top:8px">
       ${b('openPanel', 'quiz', '❓ Perguntas')}${b('openPanel', 'age', '🎂 Meu aniversário nos planetas')}
@@ -3915,7 +3952,8 @@ function tourGo() {
   if (T.i >= TOUR.length) { tourEnd(true); return; }
   const key = TOUR[T.i], b = BODY[key];
   $('tourTxt').textContent = `Viagem ${T.i + 1} de ${TOUR.length}: ${b.name}`;
-  $('tourEmo').innerHTML = TOUR.map((k, i) => `<span class="te ${i === T.i ? 'on' : (i < T.i ? 'done' : '')}" aria-hidden="true">${TOUR_EMO[k] || '•'}</span>`).join('');
+  $('tourEmo').innerHTML = TOUR.map((k, i) => `<span class="te ${i === T.i ? 'on' : (i < T.i ? 'done' : '')}" aria-hidden="true">${TOUR_EMO[k] || '•'}${i < T.i ? '<i class="st">⭐</i>' : ''}</span>`).join('');
+  { const cur = $('tourEmo').querySelector('.te.on'); if (cur) $('tourEmo').scrollTo({ left: cur.offsetLeft - $('tourEmo').clientWidth / 2 + cur.offsetWidth / 2, behavior: 'auto' }); }
   T.phase = 'approach';
   setPoiKey(null);
   selKey = key;
@@ -4311,6 +4349,16 @@ window.alinharParaTeste = function () {
   };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 })();
+
+
+/* "Me perdi": 20 s sem toque, longe de qualquer enquadramento útil, e o botão Ver tudo brilha (sem fala) */
+let _lastTouch = performance.now();
+['pointerdown', 'wheel', 'keydown'].forEach(ev => document.addEventListener(ev, () => { _lastTouch = performance.now(); }, true));
+setInterval(() => {
+  const btn = document.querySelector('#toolbar [data-act="overview"]'); if (!btn) return;
+  const lost = !focus && !tour.on && !state.exp && Math.abs(ctrl.desired - overviewR()) > overviewR() * 0.45 && performance.now() - _lastTouch > 20000;
+  btn.classList.toggle('lost', lost);
+}, 2000);
 
 /* ---------------------------------------------------------------------
    11. INICIALIZAÇÃO
