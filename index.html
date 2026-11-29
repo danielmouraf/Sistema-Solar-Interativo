@@ -50,21 +50,15 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .brand b{display:block;font-family:"Baloo 2",Nunito,sans-serif;font-size:19px;line-height:1.1}
 .brand small{color:var(--mut);font-size:12px}
 .tools{display:flex;gap:8px;align-items:center}
-.chip{background:var(--panel);border:1px solid var(--line);padding:8px 14px;border-radius:16px;font-weight:800;font-size:17px}
 #bottom{position:fixed;left:0;right:0;bottom:22px;z-index:46;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 8px;pointer-events:none}#bottom>*{pointer-events:auto}
 .dock{width:min(1100px,calc(100vw - 16px));height:min(150px,22vh);display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .dock .narr{flex:1;margin:0;overflow:auto;padding:6px 12px}
 .dock .narrText{font-size:clamp(16px,2.1vw,21px);line-height:1.55}
-.dctl{display:flex;flex-direction:column;gap:6px;justify-content:center;min-width:200px}
-.dctl .r{display:flex;gap:6px}
-.dctl .btn{min-height:42px;font-size:14px;padding:4px 8px;flex:1;min-width:0}
 .rate{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
 .rate input{flex:1;min-width:70px;accent-color:#ffc857;height:30px}
 .rate .mi svg{width:24px;height:24px}
 .txt{font:inherit;font-weight:800;font-size:20px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);width:200px;text-align:center}
 .who{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;font-weight:800;font-size:18px}
-#toolbar{display:flex;gap:8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:calc(100vw - 16px);overflow-x:auto;-webkit-overflow-scrolling:touch}
-#toolbar .btn{flex-direction:column;min-width:86px;font-size:13px;padding:6px 8px;gap:2px}
 .ic svg{width:36px;height:36px;display:block}.mi{display:inline-flex}.mi svg{width:20px;height:20px;display:block}
 .copy{position:fixed;left:0;right:0;bottom:4px;text-align:center;font-size:11px;color:rgba(200,215,240,.7);z-index:15;pointer-events:none}
 .panel{position:fixed;z-index:30;top:70px;right:14px;bottom:var(--bot,124px);width:min(420px,calc(100vw - 28px));background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:14px 18px 18px;overflow:auto;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -134,11 +128,9 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .intro .small{color:var(--mut);font-size:15px;max-width:520px;margin:22px auto}
 @media (max-width:760px){
  .panel{top:auto;left:8px;right:8px;width:auto;bottom:var(--bot,118px);max-height:50vh}
- .dctl{min-width:150px}
  .brand small{display:none}
  .expbar{top:120px}
  #bottom{bottom:16px}
- #toolbar .btn{min-width:74px}
  .bubble{top:120px}
 }
 
@@ -147,7 +139,6 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .brand{padding:3px 10px 3px 6px;border-radius:14px;background:rgba(10,17,36,.45);border-color:rgba(255,255,255,.08)}
 .brand b{font-size:15px}.brand small{display:none}
 .brand .logo.ic svg{width:26px;height:26px}
-.chip{padding:4px 10px;font-size:14px;background:rgba(10,17,36,.45);border-color:rgba(255,255,255,.08)}
 #bottom{bottom:14px;gap:6px}
 .dock{height:auto;max-height:84px;width:min(880px,calc(100vw - 16px));padding:5px 10px;gap:10px;background:rgba(8,13,30,.5);border-color:rgba(255,255,255,.07);border-radius:16px}
 .dock .narr{padding:2px 4px;max-height:68px;background:none;border:0;scrollbar-width:none}
@@ -157,16 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .narrText .s{opacity:.55}
 .narrText .s.on{opacity:1;background:rgba(255,200,87,.1)}
 .narrText .w.wOn{background:rgba(255,200,87,.85)}
-.dctl{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;align-content:center;min-width:0;width:212px;gap:4px;padding:2px 0}
-.dctl .r{display:contents}
-.dctl .btn{flex:0 0 auto;min-height:30px;min-width:38px;padding:2px 8px;font-size:0;border-radius:10px;background:rgba(255,255,255,.07);border-color:transparent}
-.dctl .btn.on{background:rgba(94,200,255,.35);color:#fff}
-.dctl .mi svg{width:17px;height:17px}
 .rate{font-size:11px;gap:4px;opacity:.85}.rate .mi svg{width:18px;height:18px}.rate input{height:20px}
-#toolbar{padding:4px;gap:4px;background:rgba(8,13,30,.5);border-color:rgba(255,255,255,.07);border-radius:16px}
-#toolbar .btn{min-height:46px;min-width:58px;padding:3px 6px;font-size:10px;font-weight:700;border-radius:12px;background:rgba(255,255,255,.05);border-color:transparent;color:#b9c6e4;gap:1px}
-#toolbar .btn:hover{background:rgba(255,255,255,.14);color:#fff}
-#toolbar .ic svg{width:25px;height:25px}
 .copy{font-size:10px;bottom:2px;color:rgba(200,215,240,.4)}
 .panel{top:54px}
 .expbar,.tourbar,.banner{top:54px}
@@ -191,16 +173,8 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .about p,.about ul{margin:4px 0}.about ul{padding-left:20px}
 
 /* ===== v2: barra inferior com 4 portas + 2 fixos (alvos de 72 px) ===== */
-#toolbar{justify-content:center}
-#toolbar .btn{min-height:72px;min-width:92px;padding:6px 10px;font-size:13px;font-weight:800;color:#dbe6ff;background:rgba(255,255,255,.08);gap:3px;border-radius:16px}
-#toolbar .btn:hover{background:rgba(255,255,255,.18);color:#fff}
-#toolbar .ic svg{width:34px;height:34px}
-@media (max-width:760px){#toolbar .btn{min-width:72px;font-size:12px}}
 
 /* Botão Voltar (sempre no mesmo lugar) e mãozinha do primeiro toque */
-.backBtn{position:fixed;left:10px;top:54px;z-index:26;min-height:56px;min-width:56px;padding:6px 16px 6px 10px;border-radius:18px;background:var(--panel);border:2px solid rgba(255,255,255,.22);font-weight:900;font-size:17px;display:inline-flex;align-items:center;gap:6px;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.backBtn .mi svg{width:26px;height:26px}
-.backBtn:active{transform:scale(.95)}
 .hand{position:fixed;left:0;top:0;z-index:44;font-size:54px;pointer-events:none;animation:handTap 1.3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 @keyframes handTap{0%,100%{margin-top:0}50%{margin-top:-14px}}
 
@@ -265,18 +239,13 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .avOpt:hover{background:rgba(255,255,255,.18)}
 .avOpt:active{transform:scale(.94)}
 .avOpt.on{border-color:var(--acc);background:rgba(255,200,87,.18);box-shadow:0 0 22px rgba(255,200,87,.35)}
-.backBtn{left:clamp(88px,10.5vw,124px)}
 .bubble{left:clamp(88px,10.5vw,124px);top:116px;border-radius:4px 18px 18px 18px;max-width:min(280px,calc(100vw - 150px))}
-@media (max-width:760px){.avatar{width:62px;left:6px}.backBtn{left:74px}.bubble{top:114px;left:74px;font-size:15px;max-width:calc(100vw - 88px)}}
+@media (max-width:760px){.avatar{width:62px;left:6px}.bubble{top:114px;left:74px;font-size:15px;max-width:calc(100vw - 88px)}}
 @media (prefers-reduced-motion:reduce){.avFloat,.avatar .av-eyes,.avatar .av-armL,.avatar .av-armR{animation:none!important}}
-#dkRate{flex:1 0 100%}
 .rate{font-size:11px;gap:4px;opacity:.95}.rate .mi svg{width:20px;height:20px}.rate input{height:26px;flex:1;min-width:70px;accent-color:#ffc857}
 /* Legenda oculta: fica só o áudio e os botões de controle */
 .nocap .dock{width:auto;max-width:calc(100vw - 16px);justify-content:center}
 .nocap .dock .narr{display:none}
-.nocap .dctl{width:min(300px,calc(100vw - 40px))}
-#dkCC{font-size:12px!important;gap:4px;padding:2px 10px!important}
-#dkCC .mi svg{width:20px;height:20px}
 /* ===== v2: asteroides, B612, passaporte, jogos ===== */
 .lbl.sm{font-size:12px;padding:3px 8px;opacity:.92}
 .seal.enl{background:rgba(255,200,87,.18);border-color:#ffc857;color:#ffe29a}
@@ -354,10 +323,6 @@ html,body{background:#0b1430}
 @media (max-width:760px){
   .dock{flex-direction:column;gap:4px}
   .dock .narr{flex:none;max-height:58px}
-  .dctl{width:100%;justify-content:space-between;flex-wrap:nowrap}
-  .dctl .rng,.dctl input[type=range]{flex:1;min-width:60px}
-  #toolbar{width:calc(100vw - 16px);overflow:visible;justify-content:space-between}
-  #toolbar .btn{flex:1;min-width:0;min-height:56px;padding:4px 2px;font-size:11px;line-height:1.1}
 }
 .lbl{background:rgba(12,24,52,.78);border-color:rgba(255,255,255,.35)}
 .avatar{transition:opacity .25s}
@@ -376,8 +341,80 @@ body:has(#intro:not([hidden])) #labels{display:none}
   .dock{max-height:none}
   .dock .narr{max-height:44px;font-size:14px}
   #bottom{gap:4px}
-  .dctl{flex-wrap:wrap}
 }
+
+/* ===== TOKENS v3 ===== */
+:root{--toque-crianca:64px;--toque-porta:76px;--toque-pai:44px;--gap-c:12px;--raio-c:20px;--raio-p:24px;
+ --c-ver:#5ec8ff;--c-mov:#6be38f;--c-ast:#ffb347;--c-brin:#ff8fc7;--c-viag:#ffc857;--c-pass:#c9a2ff}
+.chip{background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:16px;font-weight:800;font-size:16px}
+:focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+.btn{border-radius:var(--raio-c)}
+.btn.sm{min-height:var(--toque-pai)}
+
+/* v3: barra de portas (5 portas, cada uma com cor, ícone grande e rótulo) */
+#bottom{gap:8px}
+#toolbar{display:flex;align-items:flex-end;justify-content:center;gap:var(--gap-c);padding:8px 10px;background:rgba(14,24,52,.82);border:1px solid rgba(255,255,255,.18);border-radius:26px;max-width:calc(100vw - 16px);overflow:visible}
+#toolbar .btn{--dc:#5ec8ff;flex-direction:column;gap:2px;min-width:92px;min-height:var(--toque-porta);padding:6px 8px;font-size:14px;font-weight:800;line-height:1.1;color:#fff;border-radius:var(--raio-c);background:color-mix(in srgb,var(--dc) 30%,rgba(10,17,36,.75));border:2px solid color-mix(in srgb,var(--dc) 45%,transparent);position:relative}
+#toolbar .btn:hover{background:color-mix(in srgb,var(--dc) 42%,rgba(10,17,36,.7))}
+#toolbar .btn.act{border-color:var(--dc);background:color-mix(in srgb,var(--dc) 55%,rgba(10,17,36,.6))}
+#toolbar .btn.act::after{content:"";position:absolute;bottom:3px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--dc)}
+#toolbar .ic svg{width:34px;height:34px}
+#toolbar .btn[data-door="ver"]{--dc:var(--c-ver)}#toolbar .btn[data-door="mov"]{--dc:var(--c-mov)}#toolbar .btn[data-door="ast"]{--dc:var(--c-ast)}
+#toolbar .btn[data-door="play"]{--dc:var(--c-brin)}#toolbar .btn[data-door="tour"]{--dc:var(--c-viag)}
+#toolbar .btn.tourDoor{min-width:112px;min-height:88px;font-size:15px;box-shadow:0 0 26px rgba(255,200,87,.45)}
+#toolbar .btn.tourDoor .ic svg{width:40px;height:40px}
+#toolbar .btn:active,.passBtn:active,.backBtn:active{transform:scale(.94)}
+
+/* v3: botão Passaporte com estrelas (topo) */
+.passBtn{--dc:var(--c-pass);min-height:var(--toque-crianca);min-width:var(--toque-crianca);padding:4px 12px;gap:6px;background:rgba(14,24,52,.82);border-color:color-mix(in srgb,var(--c-pass) 60%,transparent);font-size:18px}
+.passBtn .mi svg{width:30px;height:30px}
+.tools{align-items:center}
+.btn.sm.papai{min-height:var(--toque-crianca);min-width:var(--toque-crianca)}
+.papai .mi svg{width:26px;height:26px}
+.flyStar{position:fixed;z-index:80;font-size:28px;pointer-events:none;transition:transform .6s cubic-bezier(.3,.7,.3,1),opacity .6s}
+
+/* v3: dock de narração (um botão principal e Parar) */
+.dock{width:min(880px,calc(100vw - 16px));max-height:none;flex-direction:column;align-items:stretch;gap:6px;padding:6px 10px;background:rgba(14,24,52,.82)}
+.dock .narr{flex:none;max-height:64px;padding:2px 6px}
+.dctl{display:flex;justify-content:center;align-items:center;gap:var(--gap-c)}
+.dctl .btn{min-height:var(--toque-crianca);min-width:132px;font-size:17px;padding:6px 16px}
+.dctl .btn .mi svg{width:28px;height:28px}
+#dkMain.on{background:var(--cy);color:#06203a}
+.eq{display:none;gap:3px;align-items:flex-end;height:22px}
+.eq i{display:block;width:4px;background:currentColor;border-radius:2px;height:8px;animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:6px}50%{height:22px}}
+#dkMain.talk .eq{display:inline-flex}
+.nocap .dock{width:auto;max-width:calc(100vw - 16px);padding:6px 10px}
+.nocap .dock .narr{display:none}
+
+/* v3: Voltar (64 px) e "onde estou" */
+#navTop{position:fixed;left:clamp(88px,10.5vw,124px);top:50px;z-index:26;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 150px)}
+.backBtn{min-height:var(--toque-crianca);min-width:var(--toque-crianca);padding:6px 18px 6px 10px;border-radius:var(--raio-c);background:var(--panel);border:2px solid rgba(255,255,255,.3);font-weight:900;font-size:18px;display:inline-flex;align-items:center;gap:6px;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.backBtn .mi svg{width:28px;height:28px}
+.here{min-height:var(--toque-crianca);display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:var(--raio-c);background:rgba(14,24,52,.82);border:2px solid color-mix(in srgb,var(--hc,#5ec8ff) 55%,transparent);font-weight:900;font-size:18px;color:#fff;min-width:0}
+.here .he{font-size:26px;line-height:1}
+.here .hd{width:12px;height:12px;border-radius:50%;background:var(--hc,#5ec8ff);flex:0 0 12px}
+.here .hn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble{top:124px}
+.expbar,.banner{top:124px}
+.expbar{top:190px}
+
+@media (max-width:760px){
+ #toolbar{width:calc(100vw - 16px);gap:6px;padding:6px;justify-content:space-between}
+ #toolbar .btn{flex:1 1 0;min-width:0;min-height:64px;padding:4px 2px;font-size:12px}
+ #toolbar .btn.tourDoor{flex:1.25 1 0;min-height:76px}
+ #toolbar .ic svg{width:30px;height:30px}
+ .dctl .btn{min-width:0;flex:1}
+ #navTop{left:74px;gap:6px}
+ .here{padding:6px 10px;font-size:16px}
+ .backBtn{padding:6px 12px 6px 8px;font-size:16px}
+ .passBtn{padding:4px 8px}
+ .passBtn b{font-size:16px}
+ .brand b{display:none}
+}
+@media (max-width:400px){#toolbar .btn{font-size:11px;letter-spacing:-.2px}.dctl .btn{font-size:15px;padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){#toolbar .btn:active,.passBtn:active,.backBtn:active{transform:none}.eq i{animation:none}.flyStar{transition:none}}
 </style>
 </head>
 <body>
@@ -387,11 +424,11 @@ body:has(#intro:not([hidden])) #labels{display:none}
 <header id="top">
   <div class="brand"><span class="logo ic" data-ic="logo"></span><div><b>Planetário Interativo</b><small>Explorando o Universo</small></div></div>
   <div class="tools">
-    <div class="chip" title="Estrelas conquistadas">⭐ <b id="starsN">0</b></div>
+    <button class="btn passBtn" id="topPass" data-act="openPanel" data-arg="pass" data-say="Passaporte!" aria-label="Passaporte de astronauta" title="Passaporte" hidden><span class="mi" data-ic="pass"></span><span>⭐ <b id="starsN">0</b></span></button>
     <button class="btn sm papai" id="papaiBtn" title="Modo Papai: segure por 2 segundos" aria-label="Modo Papai: segure por 2 segundos para abrir" type="button"><span class="mi" data-ic="opt"></span></button>
   </div>
 </header>
-<button id="backBtn" class="backBtn" data-act="back" aria-label="Voltar" title="Voltar" hidden><span class="mi" data-ic="back"></span><span>Voltar</span></button>
+<div id="navTop"><button id="backBtn" class="backBtn" data-act="back" data-say="Voltando!" aria-label="Voltar" title="Voltar" hidden><span class="mi" data-ic="back"></span><span>Voltar</span></button><button id="here" class="here" data-act="hereSay" aria-label="Onde estou" hidden><span class="he" id="hereE"></span><i class="hd" id="hereD"></i><span class="hn" id="hereN"></span></button></div>
 <div id="hand" class="hand" aria-hidden="true" hidden>👆</div>
 
 <div id="banner" class="banner" hidden></div>
@@ -411,18 +448,16 @@ body:has(#intro:not([hidden])) #labels{display:none}
   <div class="dock">
     <div class="narr"><div class="narrLabel" id="narrLabel">Narração</div><div id="narrText" class="narrText"></div></div>
     <div class="dctl">
-      <div class="r"><button class="btn sm on" data-act="again" title="Ouvir de novo" aria-label="Ouvir de novo"><span class="mi" data-ic="speaker"></span> Ouvir</button><button class="btn sm" data-act="stopNarr" title="Parar" aria-label="Parar"><span class="mi" data-ic="stop"></span> Parar</button></div>
-      <div class="r"><button class="btn sm" id="dkCC" data-act="capToggle" title="Mostrar ou esconder o texto da legenda" aria-label="Mostrar ou esconder o texto da legenda"></button><button class="btn sm" id="dkPR" data-act="narrPR" title="Pausar ou continuar a voz" aria-label="Pausar ou continuar a voz"></button></div>
-      <div id="dkRate"></div>
+      <button class="btn on" id="dkMain" data-act="narrMain" aria-label="Ouvir de novo"></button>
+      <button class="btn" id="dkStop" data-act="stopNarr" aria-label="Parar a voz"><span class="mi" data-ic="stop"></span> Parar</button>
     </div>
   </div>
-  <nav id="toolbar">
-    <button class="btn" title="Ver tudo" aria-label="Ver tudo" data-act="overview"><span class="ic" data-ic="overview"></span>Ver tudo</button>
-    <button class="btn" title="Movimentos" aria-label="Movimentos" data-act="openPanel" data-arg="mov"><span class="ic" data-ic="exp"></span>Movimentos</button>
-    <button class="btn" id="tbAst" title="Asteroides" aria-label="Asteroides" data-act="openPanel" data-arg="ast" hidden><span class="ic" data-ic="rock"></span>Asteroides</button>
-    <button class="btn" title="Brincar" aria-label="Brincar" data-act="openPanel" data-arg="play"><span class="ic" data-ic="game"></span>Brincar</button>
-    <button class="btn" title="Viagem guiada" aria-label="Viagem guiada" data-act="tourStart"><span class="ic" data-ic="tour"></span>Viagem guiada</button>
-    <button class="btn" id="tbPass" title="Passaporte" aria-label="Passaporte" data-act="openPanel" data-arg="pass" hidden><span class="ic" data-ic="pass"></span>Passaporte</button>
+  <nav id="toolbar" aria-label="Portas do planetário">
+    <button class="btn" data-door="ver" title="Ver tudo" aria-label="Ver tudo" data-say="Ver tudo!" data-act="overview"><span class="ic" data-ic="overview"></span>Ver tudo</button>
+    <button class="btn" data-door="mov" title="Movimentos" aria-label="Movimentos" data-say="Movimentos!" data-act="openPanel" data-arg="mov"><span class="ic" data-ic="exp"></span>Movimentos</button>
+    <button class="btn tourDoor" data-door="tour" title="Viagem guiada" aria-label="Viagem guiada" data-say="Viagem guiada!" data-act="tourStart"><span class="ic" data-ic="tour"></span>Viagem guiada</button>
+    <button class="btn" id="tbAst" data-door="ast" title="Asteroides" aria-label="Asteroides" data-say="Asteroides famosos!" data-act="openPanel" data-arg="ast" hidden><span class="ic" data-ic="rock"></span>Asteroides</button>
+    <button class="btn" data-door="play" title="Brincar" aria-label="Brincar" data-say="Vamos brincar!" data-act="openPanel" data-arg="play"><span class="ic" data-ic="game"></span>Brincar</button>
   </nav>
 </div>
 
@@ -496,7 +531,7 @@ const mkCanvas = (w, h) => { const c = document.createElement('canvas'); c.width
 const SAVE_KEY = 'sistemaSolar.v2', SAVE_KEY_V1 = 'planetario-sistema-solar-v1';
 const SAVE_DEFAULT = () => ({
   v: 2, name: 'Maya', avatar: 'maya', idade: 5, rate: 1.1,
-  voiceOn: true, captions: false, narrLevel: 'completo', preview: true, dino: true, breakMin: 20,
+  voiceOn: true, sayBtns: true, captions: false, narrLevel: 'completo', preview: true, dino: true, breakMin: 20,
   orbits: true, labels: true, speed: 'normal', mode: 'edu',
   stars: 0, done: {}, visited: {}, seals: {}, words: {}, wrong: {}, drawings: [], curiSeen: {}, onboarded: false
 });
@@ -582,11 +617,18 @@ function rateHtml() {
 }
 function applyCaptions() {
   document.body.classList.toggle('nocap', save.captions === false);
-  const c = $('dkCC'); if (c) { c.innerHTML = ic(save.captions === false ? 'ccOff' : 'cc') + (save.captions === false ? ' Mostrar texto' : ' Esconder texto'); c.classList.toggle('on', save.captions !== false); c.setAttribute('aria-pressed', String(save.captions !== false)); }
 }
+/* Botão principal da narração: Ouvir de novo, Pausar ou Continuar (um só botão, três estados) */
 function updateDock() {
   applyCaptions();
-  const p = $('dkPR'); if (p) p.innerHTML = Narr.paused ? ic('play') + ' Continuar' : ic('pause') + ' Pausar';
+  const m = $('dkMain'); if (!m) return;
+  const eq = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+  let lbl = 'Ouvir de novo', icn = 'speaker';
+  if (Narr.active && Narr.paused) { lbl = 'Continuar'; icn = 'play'; }
+  else if (Narr.active) { lbl = 'Pausar'; icn = 'pause'; }
+  m.innerHTML = ic(icn) + ' ' + lbl + eq;
+  m.setAttribute('aria-label', lbl);
+  m.classList.toggle('talk', !!(Narr.active && !Narr.paused && Narr.enabled));
 }
 
 /* ---------------------------------------------------------------------
@@ -1498,6 +1540,8 @@ const Narr = {
 };
 const AudioManager = Narr;
 Narr.init();
+Narr.on('inicio', () => updateDock());
+Narr.on('fim', () => updateDock());
 function voiceInfo() {
   if (!Narr.supported) return 'Este navegador não tem narração por voz. O texto continua visível na tela.';
   if (!Narr.voice) return 'Nenhuma voz em português foi encontrada. Usando a voz padrão do navegador.';
@@ -1644,7 +1688,25 @@ function emit(ev) {
   if (m.check(ev)) return completeMission(i);
   return null;
 }
-function updateStars() { $('starsN').textContent = save.stars; }
+let _starsShown = save.stars;
+function updateStars() {
+  $('starsN').textContent = save.stars;
+  if (save.stars > _starsShown) flyStar();
+  _starsShown = save.stars;
+}
+/* A estrela ganha voa até o botão Passaporte (sem animação em movimento reduzido) */
+function flyStar() {
+  const t = $('topPass'); if (RM || !t || t.hidden) return;
+  const r = t.getBoundingClientRect(), el = document.createElement('div');
+  el.className = 'flyStar'; el.textContent = '⭐';
+  el.style.left = (innerWidth / 2 - 14) + 'px'; el.style.top = (innerHeight * 0.45) + 'px';
+  document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    el.style.transform = `translate(${r.left + r.width / 2 - innerWidth / 2}px,${r.top + r.height / 2 - innerHeight * 0.45 - 14}px) scale(.7)`;
+    el.style.opacity = '.2';
+  }));
+  setTimeout(() => el.remove(), 750);
+}
 
 /* Quiz */
 const QUIZ = [];
@@ -1741,6 +1803,7 @@ function renderPapai() {
     <div class="cat">Voz</div>
     <div class="row">${t(Narr.enabled, 'narrToggle', undefined, Narr.enabled ? 'Voz ligada' : 'Voz desligada')}${t(Narr.rate <= 0.95, 'rateSet', 0.85, '🐢 Mais devagar')}${t(Narr.rate > 0.95, 'rateSet', 1.1, '▶️ Normal')}</div>
     ${rateHtml()}
+    <div class="row" style="margin-top:8px">${t(save.sayBtns !== false, 'sayBtnsToggle', undefined, '🔈 Falar o nome dos botões: ' + (save.sayBtns !== false ? 'ligado' : 'desligado'))}</div>
     <p style="font-size:14px">${esc(voiceInfo())}</p>
     <div class="cat">Texto da legenda</div>
     <div class="row">${t(save.captions !== false, 'capToggle', undefined, save.captions !== false ? '💬 Texto visível' : '🔈 Só áudio (texto oculto)')}</div>
@@ -2486,6 +2549,35 @@ function updateBack() {
   const bb = $('backBtn');
   const show = $('intro').hidden && !tour.on && (!$('panel').hidden || !!state.exp || !!focus || !$('sizeHud').hidden || !$('gameHud').hidden || !$('drawHud').hidden);
   if (bb.hidden === show) bb.hidden = !show;
+  updateHere();
+  const act = $('panel').hidden ? '' : doorOfPanel(state.panel);
+  document.querySelectorAll('#toolbar .btn[data-door]').forEach(b => b.classList.toggle('act', b.dataset.door === act || (b.dataset.door === 'tour' && tour.on)));
+}
+/* "Onde estou": emoji, cor e nome do objeto em foco ou da porta aberta */
+const DOORS = { mov: ['🧭', 'Movimentos', '#6be38f'], ast: ['🪨', 'Asteroides', '#ffb347'], play: ['🎮', 'Brincar', '#ff8fc7'], pass: ['🎒', 'Passaporte', '#c9a2ff'],
+  mis: ['🎯', 'Missões', '#ff8fc7'], quiz: ['❓', 'Perguntas', '#ff8fc7'], age: ['🎂', 'Meu aniversário', '#ff8fc7'], papai: ['⚙️', 'Modo Papai', '#a9bbe0'] };
+function doorOfPanel(p) { return ({ mov: 'mov', ast: 'ast', play: 'play', mis: 'play', quiz: 'play', age: 'play' })[p] || ''; }
+let _hereKey = '';
+function hereInfo() {
+  if (!$('sizeHud').hidden) return ['📏', 'Tamanho de verdade', '#5ec8ff'];
+  if (!$('gameHud').hidden) return ['🔢', 'Ordem dos planetas', '#ff8fc7'];
+  if (!$('drawHud').hidden) return ['✏️', 'Desenhar', '#ff8fc7'];
+  if (state.exp) return ['🧭', 'Movimentos', '#6be38f'];
+  if (!$('panel').hidden && DOORS[state.panel]) { const d = DOORS[state.panel]; return d; }
+  if (focus && selKey && BODY[selKey]) return [EMO[selKey] || BODY[selKey].emo || '⭐', BODY[selKey].name, SIZE_COL[selKey] || '#5ec8ff'];
+  return ['🌌', 'Sistema Solar', '#5ec8ff'];
+}
+function updateHere() {
+  const h = $('here'); if (!h) return;
+  const show = !$('intro').hidden ? false : !tour.on;
+  if (h.hidden === show) h.hidden = !show;
+  if (!show) return;
+  const [e, n, c] = hereInfo(), k = e + '|' + n + '|' + c;
+  if (k === _hereKey) return;
+  _hereKey = k;
+  $('hereE').textContent = e; $('hereN').textContent = n; h.style.setProperty('--hc', c);
+  $('hereD').style.display = 'none';
+  h.setAttribute('aria-label', 'Você está em: ' + n);
 }
 function goBack() {
   if (!$('gameHud').hidden) { closeOrder(); return; }
@@ -2509,6 +2601,9 @@ const ACT = {
   sel(d) { selectBody(d.arg); },
   poi(d) { activatePoi(d.arg, d.id); },
   back() { goBack(); },
+  hereSay() { const i = hereInfo(); Narr.speak(i[1] + '!', { label: 'Onde estou' }); },
+  narrMain() { if (Narr.active) { if (Narr.paused) Narr.resume(); else Narr.pause(); } else if (lastNarr.text) Narr.speak(lastNarr.text, { label: lastNarr.label, estilo: lastNarr.estilo }); },
+  sayBtnsToggle() { save.sayBtns = save.sayBtns === false; persist(); renderPapai(); },
   avatarPick(d) { save.avatar = d.arg; persist(); refreshAvatars(); astroJump(); astroSay(pick(['Oi! Vamos explorar?', 'Que legal! Agora sou eu!', 'Pronto para a viagem!'])); },
   again() { if (lastNarr.text) Narr.speak(lastNarr.text, { label: lastNarr.label, estilo: lastNarr.estilo }); },
   curio() { if (state.infoKey) nextCuriosity(); },
@@ -2531,7 +2626,7 @@ const ACT = {
   resetAsk() { state.confirmReset = true; renderPapai(); },
   resetNo() { state.confirmReset = false; renderPapai(); },
   resetYes() {
-    const keep = ['name', 'avatar', 'idade', 'rate', 'voiceOn', 'captions', 'narrLevel', 'preview', 'dino', 'breakMin', 'orbits', 'labels', 'speed', 'mode'];
+    const keep = ['name', 'avatar', 'idade', 'rate', 'voiceOn', 'sayBtns', 'captions', 'narrLevel', 'preview', 'dino', 'breakMin', 'orbits', 'labels', 'speed', 'mode'];
     const nu = SAVE_DEFAULT(); for (const k of keep) nu[k] = save[k]; nu.onboarded = true;
     save = nu; persist(); state.confirmReset = false; state.quiz = null; cancelMission();
     updateStars(); refreshVisitedLabels(); astroSay('Tudo zerado! Vamos começar de novo?'); renderPapai();
@@ -2580,8 +2675,15 @@ document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-act]');
   if (!el || el.disabled) return;
   const f = ACT[el.dataset.act];
-  if (f) f(el.dataset, el);
+  if (f) { f(el.dataset, el); sayBtn(el); }
 });
+/* Rótulo falado: o botão da criança diz o próprio nome (desligável no Modo Papai) */
+function sayBtn(el) {
+  const t = el.dataset.say;
+  if (!t || save.sayBtns === false || tour.on) return;
+  if (el.dataset.act === 'tourStart') return;
+  Narr.speak(t, { label: t.replace('!', '') });
+}
 
 /* Experiências com ação de sair */
 function expStop() {
@@ -3822,11 +3924,10 @@ try { render3dThumbs(); } catch (e) {}
 buildLabels();
 refreshAvatars();
 fillIcons();
-$('dkRate').innerHTML = rateHtml();
 $('introName').value = kid();
 refreshVisitedLabels();
 $('tbAst').hidden = !FEAT.asteroids;
-$('tbPass').hidden = !FEAT.passport;
+$('topPass').hidden = !FEAT.passport;
 updateDock();
 layout();
 updateStars();
