@@ -1444,10 +1444,12 @@ function layout() {
   const botTop = bot.hidden ? innerHeight : bot.getBoundingClientRect().top;
   const pan = $('panel');
   let right = 0;
-  if (!pan.hidden && innerWidth > 760) right = Math.max(0, innerWidth - pan.getBoundingClientRect().left + 8);
+  /* Só o cartão de um objeto reduz a cena. Menus (Movimentos, Brincar...) ficam por cima: encolher a cena deixava o sistema solar espremido e os planetas achatados */
+  const shrink = !pan.hidden && state.panel === 'info';
+  if (shrink && innerWidth > 760) right = Math.max(0, innerWidth - pan.getBoundingClientRect().left + 8);
   let h0 = botTop - top - 6;
   /* Celular e tablet em pé: o cartão é uma folha embaixo; a cena ocupa só a parte de cima, para o objeto nunca ficar atrás dele */
-  if (!pan.hidden && innerWidth <= 760) h0 = Math.min(h0, pan.getBoundingClientRect().top - top - 6);
+  if (shrink && innerWidth <= 760) h0 = Math.min(h0, pan.getBoundingClientRect().top - top - 6);
   const w = Math.max(240, Math.round(innerWidth - right)), h = Math.max(120, Math.round(h0));
   document.documentElement.style.setProperty('--bot', Math.round(innerHeight - botTop + 8) + 'px');
   const key = w + 'x' + h + 'x' + PR;
@@ -1913,8 +1915,8 @@ function renderMov() {
       <button class="btn card" data-act="sizeOpen">📏 Tamanho de verdade</button></div>`);
 }
 /* MODO PAPAI: abre só com toque longo de 2 segundos na engrenagem */
-const APP_VERSION = '2.4.0';
-const APP_BUILD = '28/11/2026 às 21:19 (Brasília)';
+const APP_VERSION = '2.5.0';
+const APP_BUILD = '29/11/2026 às 22:17 (Brasília)';
 function renderPapai() {
   state.infoOpen = false; state.panel = 'papai';
   const t = (c, a, arg, label) => `<button class="btn sm ${c ? 'on' : ''}" data-act="${a}"${arg !== undefined ? ` data-arg="${arg}"` : ''}>${label}</button>`;
