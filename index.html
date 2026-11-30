@@ -498,6 +498,32 @@ html,body{touch-action:manipulation}
 @media (max-width:760px){
  body.touring .panel{max-height:26vh}
 }
+
+/* ===== v3.1: tela de escolha do início (para pré-leitora) ===== */
+.choose{position:fixed;inset:0;z-index:64;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;background:radial-gradient(ellipse at center,rgba(14,24,58,.9),rgba(5,9,22,.97));text-align:center;overflow:auto}
+.choose[hidden]{display:none}
+.chTop{display:flex;align-items:center;gap:12px}
+.chAv{width:84px;height:96px;flex:0 0 84px}
+.chAv svg{width:100%;height:100%}
+.chQ{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.1}
+.chRe{width:var(--toque-crianca);height:var(--toque-crianca);border-radius:50%;border:2px solid var(--line);background:rgba(255,255,255,.12);color:inherit;font-size:28px;display:flex;align-items:center;justify-content:center}
+.chRow{display:flex;gap:clamp(12px,3vw,32px);justify-content:center;width:100%;max-width:720px}
+.chOpt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.chCard{--cc:#6be38f;width:100%;border-radius:28px;border:4px solid var(--cc);background:color-mix(in srgb,var(--cc) 16%,#0e1834);color:#fff;padding:10px 8px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s}
+.chCard.g{--cc:#ffc857}
+.chCard svg{width:100%;height:auto;max-height:34vh}
+.chCard b{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(20px,4.4vw,32px);line-height:1;text-transform:uppercase;letter-spacing:.5px}
+.chCard.hl{transform:scale(1.06);box-shadow:0 0 0 6px color-mix(in srgb,var(--cc) 55%,transparent),0 0 36px var(--cc)}
+.chCard:active{transform:scale(.97)}
+.chHear{min-width:var(--toque-crianca);min-height:var(--toque-crianca);padding:0 18px;border-radius:var(--raio-c);border:2px solid var(--line);background:rgba(255,255,255,.1);color:inherit;font-size:26px;display:flex;align-items:center;justify-content:center}
+.chRipple{animation:chRip 1.6s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes chRip{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(2)}}
+.chFinger{animation:chTap 1.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes chTap{0%,100%{transform:translate(0,0)}50%{transform:translate(-6px,-8px)}}
+.chRocket{animation:chFly 3.2s ease-in-out infinite;transform-box:fill-box}
+@keyframes chFly{0%{transform:translate(0,0)}50%{transform:translate(8px,-6px)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){.chRipple,.chFinger,.chRocket{animation:none}.chCard{transition:none}.chRipple{opacity:.5}}
+@media (max-width:480px){.chAv{width:60px;height:70px;flex-basis:60px}.chCard{border-radius:22px}.chCard svg{max-height:26vh}}
 </style>
 </head>
 <body>
@@ -559,6 +585,13 @@ html,body{touch-action:manipulation}
 <div id="sunsetTint" aria-hidden="true"></div>
 <div id="breakBox" class="breakBox" hidden></div>
 
+<section id="choose" class="choose" hidden aria-label="Escolha o que fazer">
+  <div class="chTop"><div class="chAv" id="chAv" aria-hidden="true"></div><div class="chQ" id="chQ">O que vamos fazer?</div><button class="chRe" data-act="chooseReplay" aria-label="Ouvir de novo">🔊</button></div>
+  <div class="chRow">
+    <div class="chOpt"><button class="chCard" id="chA" data-act="chooseGo" data-arg="explore" aria-label="Explorar"><b>Explorar</b><svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="30" cy="95" r="14" fill="#ffb347"/><circle cx="30" cy="95" r="20" fill="#ffd36b" opacity=".25"/><circle cx="70" cy="40" r="9" fill="#4f9dff"/><path d="M65 38q5-4 8 1-3 4-8-1z" fill="#6be38f"/><circle cx="62" cy="120" r="7" fill="#d0603e"/><circle cx="150" cy="40" r="6" fill="#c9c6c1"/><circle cx="110" cy="78" r="26" fill="#e9d59b"/><ellipse cx="110" cy="78" rx="44" ry="10" fill="none" stroke="#c9a2ff" stroke-width="5" transform="rotate(-18 110 78)"/><circle class="chRipple" cx="110" cy="78" r="26" fill="none" stroke="#6be38f" stroke-width="4"/><circle class="chRipple" style="animation-delay:.5s" cx="110" cy="78" r="26" fill="none" stroke="#6be38f" stroke-width="3"/><text class="chFinger" x="118" y="118" font-size="44">👆</text></svg></button><button class="chHear" data-act="chooseHear" data-arg="explore" aria-label="Ouvir: Explorar">🔊</button></div>
+    <div class="chOpt"><button class="chCard g" id="chB" data-act="chooseGo" data-arg="guided" aria-label="Viagem guiada"><b>Viagem guiada</b><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M20 120 Q60 30 100 85 T180 40" fill="none" stroke="#ffc857" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/><circle cx="22" cy="118" r="12" fill="#ffb347"/><circle cx="62" cy="62" r="9" fill="#4f9dff"/><circle cx="104" cy="86" r="11" fill="#d0603e"/><circle cx="146" cy="62" r="14" fill="#e9d59b"/><circle cx="182" cy="40" r="8" fill="#7ad7ff"/><text x="52" y="46" font-size="18">⭐</text><text x="94" y="124" font-size="18">⭐</text><text x="136" y="40" font-size="18">⭐</text><text class="chRocket" x="128" y="132" font-size="46">🚀</text></svg></button><button class="chHear" data-act="chooseHear" data-arg="guided" aria-label="Ouvir: Viagem guiada">🔊</button></div>
+  </div>
+</section>
 <section id="intro" class="intro">
   <div>
     <svg class="hero" viewBox="0 0 220 220" aria-hidden="true">
@@ -1972,7 +2005,7 @@ const TXT = {
   atmo: 'A atmosfera é como um cobertor de ar que envolve a Terra. Ela guarda parte do calor do Sol e protege a gente. Sem ela, a vida como conhecemos não existiria!',
   order: 'Quer aprender a ordem dos planetas? Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno! Os quatro primeiros são rochosos. Os quatro últimos são gigantes gasosos ou gelados!',
   size: 'Na nossa tela, a gente diminuiu o Sol e aproximou os planetas, senão eles não caberiam! De verdade, o Sol é gigantesco. Imagina que o Sol fosse do tamanho de uma bola grande de ginástica, daquelas de pular em cima. A Terra seria do tamanho de uma ervilha! Júpiter seria como uma laranja, e Mercúrio seria do tamanho de um grãozinho de arroz. E as distâncias são enormes: se o Sol fosse aquela bola, a Terra estaria quase do outro lado de um campo de futebol!',
-  get welcome() { return 'Oi, ' + kid() + '! Que bom que você chegou! Agora nós vamos fazer uma viagem pelo espaço. Lá no meio está o Sol, uma estrela gigante. Em volta dele, os planetas ficam passeando, sem parar, cada um no seu caminho. Esse grupo todo se chama Sistema Solar, que é a família do Sol. E a nossa casa, a Terra, faz parte dessa família! Toque em qualquer planeta para conhecê-lo de pertinho. Vamos lá?'; }
+  get welcomeOld() { return 'Oi, ' + kid() + '! Que bom que você chegou! Agora nós vamos fazer uma viagem pelo espaço. Lá no meio está o Sol, uma estrela gigante. Em volta dele, os planetas ficam passeando, sem parar, cada um no seu caminho. Esse grupo todo se chama Sistema Solar, que é a família do Sol. E a nossa casa, a Terra, faz parte dessa família! Toque em qualquer planeta para conhecê-lo de pertinho. Vamos lá?'; }
 };
 
 const EXP_LIST = [
@@ -2687,15 +2720,48 @@ function goBack() {
   if (focus) goOverview();
 }
 
+
+/* ---- Início: a criança escolhe entre Explorar e Viagem guiada (figuras grandes, voz destaca cada opção) ---- */
+const CH_TXT = {
+  explore: 'Explorar. Você escolhe para onde ir.',
+  guided: 'Viagem guiada. Eu levo você, planeta por planeta.'
+};
+let _chOn = false;
+function chHl(k) { $('chA').classList.toggle('hl', k === 'explore'); $('chB').classList.toggle('hl', k === 'guided'); }
+function openChoose() {
+  _chOn = true;
+  $('chAv').innerHTML = avatarSvg(AVATARS.find(x => x.id === save.avatar) || AVATARS[0]);
+  $('chQ').textContent = kid() + ', o que vamos fazer?';
+  $('choose').hidden = false;
+  chooseIntro();
+}
+function chooseIntro() {
+  if (!_chOn) return;
+  Narr.speak(kid() + ', o que você quer fazer?', { label: 'Escolha', onDone: () => {
+    if (!_chOn) return; chHl('explore');
+    Narr.speak(CH_TXT.explore, { label: 'Explorar', onDone: () => {
+      if (!_chOn) return; chHl('guided');
+      Narr.speak(CH_TXT.guided, { label: 'Viagem guiada', onDone: () => chHl(null) });
+    } });
+  } });
+}
+function chooseHear(k) { chHl(k); Narr.speak(CH_TXT[k], { label: k === 'explore' ? 'Explorar' : 'Viagem guiada', onDone: () => chHl(null) }); }
+function chooseGo(k) {
+  _chOn = false; Narr.stop(); chHl(null);
+  $('choose').hidden = true; $('bottom').hidden = false; layout();
+  if (k === 'guided') { astroSay('Vamos viajar juntos!'); startTour(); }
+  else { astroSay('Toque em um planeta!'); Narr.speak('Que legal! Toque em qualquer planeta para conhecer.', { label: 'Explorar' }); }
+}
+
 /* ---------------------------------------------------------------------
    10. AÇÕES DA INTERFACE (botões com data-act)
    --------------------------------------------------------------------- */
 const ACT = {
   start() { saveName($('introName').value); Narr.enabled = save.voiceOn !== false; Narr.unlock();
-    $('intro').hidden = true; $('bottom').hidden = false;
-    layout();
-    Narr.speak(TXT.welcome, { label: 'Boas-vindas' });
-    astroSay('Oi, ' + kid() + '! Vamos viajar?'); },
+    $('intro').hidden = true; openChoose(); },
+  chooseGo(d) { chooseGo(d.arg); },
+  chooseHear(d) { chooseHear(d.arg); },
+  chooseReplay() { chooseIntro(); },
   sel(d) { selectBody(d.arg); },
   poi(d) { activatePoi(d.arg, d.id); },
   back() { goBack(); },
